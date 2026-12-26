@@ -84,6 +84,10 @@ downloads with a 168h `refreshPeriod`; force a refresh with `chezmoi apply --ref
 **Developer tools** come from mise. The global list is `private_dot_config/mise/config.toml`
 (installed by script 13); everything else belongs in each project's own `mise.toml`.
 
+**Neovim** is LazyVim (`private_dot_config/nvim/`), set up by script 15. Mason is off: the
+language helpers are in that folder's own `mise.toml`, seen only by Neovim. After
+`:Lazy update`, run `chezmoi re-add ~/.config/nvim/lazy-lock.json` to keep the new versions.
+
 **Terminal multiplexers:** Zellij everywhere; `headless` also keeps tmux for now. `dbc` opens Zellij on the devbox.
 
 ## Commands

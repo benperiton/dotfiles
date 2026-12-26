@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+
+# Neovim's plugins and language helpers. Runs again when either list changes:
+# {{ include "private_dot_config/nvim/lazy-lock.json" | sha256sum }}
+# {{ include "private_dot_config/nvim/mise.toml" | sha256sum }}
+if ! command -v nvim &>/dev/null || ! command -v mise &>/dev/null; then
+    echo "WARNING: nvim or mise is missing, skipping the Neovim setup" >&2
+    exit 0
+fi
+
+# Run from its folder, so that only its own list is read
+cd "$HOME/.config/nvim"
+mise trust --quiet
+if ! mise install --yes; then
+    echo "WARNING: some language helpers did not install, run 'mise install' in ~/.config/nvim later" >&2
+fi
+
+echo "Installing Neovim plugins..."
+if ! nvim --headless "+Lazy! restore" +qa &>/dev/null; then
+    echo "WARNING: some Neovim plugins did not install, they will be tried again when it opens" >&2
+fi

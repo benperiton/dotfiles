@@ -1,0 +1,14 @@
+# Language helpers for Neovim only. They live under ~/.local/share/mise and are
+# on nothing else's PATH; lua/config/options.lua adds them inside Neovim.
+[tools]
+node = "lts" # runs the ones from npm
+tree-sitter = "latest" # builds the syntax highlighting
+"npm:@vtsls/language-server" = "latest" # TypeScript and JavaScript
+"npm:@tailwindcss/language-server" = "latest"
+"npm:vscode-langservers-extracted" = "latest" # JSON, CSS and HTML
+"npm:yaml-language-server" = "latest"
+"npm:bash-language-server" = "latest"
+shellcheck = "latest" # used by the Bash one
+shfmt = "latest"
+lua-language-server = "latest" # for this config itself
+stylua = "latest"
