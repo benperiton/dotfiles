@@ -1,4 +1,8 @@
-# Projects say which tools they need in their own mise.toml. Nothing is global.
+# Tools wanted everywhere. Projects say which others they need, and which version
+# of these, in their own mise.toml.
+[tools]
+biome = "latest" # formats and checks JavaScript, TypeScript, JSON and CSS
+
 [settings]
 # Skip releases younger than a week, the same rule as npm (~/.npmrc).
 minimum_release_age = "7d"

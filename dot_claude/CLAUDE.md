@@ -1,10 +1,19 @@
 # Global rules
 
 ## Environment
-- Fedora with the Umbriel/Wayland desktop. Your shell is Bash; Ben types in
-  Fish, so give Ben commands that work in Fish. Sessions usually run
-  inside tmux, but not always; do not assume a tmux session exists before
-  relying on it.
+- Regular Fedora: install packages with `dnf`. It is not an atomic edition, so no
+  `rpm-ostree`, toolbox or layering.
+- The laptop runs the Umbriel compositor (Wayland) with the Noctalia shell, in
+  Ghostty. Your shell is Bash; Ben types in Fish, so give Ben commands that work
+  in Fish.
+- Terminal sessions: Zellij on the laptop, tmux on the devbox (reached with
+  `dbc`). Either may be absent, so check `$ZELLIJ` or `$TMUX` before relying on
+  one.
+- Project tools (Node, Python and so on) come from mise, listed in the project's
+  `mise.toml`. Biome is installed globally for formatting and linting JavaScript,
+  TypeScript, JSON and CSS; follow the project's own formatter if it has one.
+- The setup is managed by chezmoi (`~/.local/share/chezmoi`, a public repo). To
+  change a config file or add a package, edit it there, not only in `$HOME`.
 
 ## Shell / search
 - `grep` is GNU grep and `rg` is ripgrep; neither is aliased. Prefer `rg` for
@@ -19,6 +28,6 @@
 
 ## Delegation
 - When work splits into distinct, independent components and quality control
-  matters more than speed, prefer dispatching an agent team with each agent in
-  its own tmux pane over working single-threaded. For quick or tightly-coupled
-  work, stay single-threaded.
+  matters more than speed, prefer dispatching an agent team over working
+  single-threaded, with each agent in its own pane when inside tmux. For quick or
+  tightly-coupled work, stay single-threaded.

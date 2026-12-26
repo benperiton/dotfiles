@@ -12,7 +12,7 @@ not a normal project. Files here are *source state* that chezmoi renders and dep
 `chezmoi apply`. Never edit the deployed file in `$HOME` — it will be overwritten and the
 change won't be tracked. `git` operations happen directly in this directory.
 
-Target: a fresh Fedora install (`dnf`), with the Umbriel compositor and Noctalia shell. Upstream is
+Target: a fresh minimal install of regular Fedora (`dnf`, not an atomic edition), with the Umbriel compositor and Noctalia shell. Upstream is
 `github.com:benperiton/dotfiles`; bootstrap pulls with `chezmoi init --apply benperiton`.
 
 ## Naming conventions (source → target)
@@ -79,6 +79,11 @@ comment in `.chezmoidata/packages.yaml`.
 
 **`.chezmoiexternal.toml`** manages fonts, Zellij's status bar plugin, and the winbox binary as external
 downloads with a 168h `refreshPeriod`; force a refresh with `chezmoi apply --refresh-externals`.
+
+**Developer tools** come from mise. The global list is `private_dot_config/mise/config.toml`
+(installed by script 13); everything else belongs in each project's own `mise.toml`.
+
+**Terminal multiplexers:** Zellij on desktops and laptops, tmux only on `headless`.
 
 ## Commands
 

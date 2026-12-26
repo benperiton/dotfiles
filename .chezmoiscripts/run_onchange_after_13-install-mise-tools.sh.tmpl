@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+
+# The global tools in ~/.config/mise/config.toml. Runs again when that changes:
+# {{ include "private_dot_config/mise/config.toml" | sha256sum }}
+# Run from home, so that only the global list is read.
+cd "$HOME"
+if ! mise install --yes; then
+    echo "WARNING: mise could not install the global tools, run 'mise install' later" >&2
+fi

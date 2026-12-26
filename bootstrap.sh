@@ -2,7 +2,8 @@
 set -euo pipefail
 
 # Bootstrap script for a fresh Fedora install
-# Run: curl -fsSL <raw-url> | bash
+# Run: curl -fsSLO https://raw.githubusercontent.com/benperiton/dotfiles/main/bootstrap.sh
+#      bash bootstrap.sh
 
 echo "==> Installing base dependencies..."
 sudo dnf install -y git openssh-server
