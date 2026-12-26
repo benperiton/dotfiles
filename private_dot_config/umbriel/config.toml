@@ -1,4 +1,4 @@
-# Umbriel, set up to feel like the Sway config it replaced.
+# Umbriel: the compositor.
 # Check edits with `umbriel config validate`; saving applies them.
 # Reference: https://docs.noctalia.dev/umbriel/
 
@@ -22,7 +22,7 @@ corner_radius = 0
 [appearance.shadow]
 enabled = false
 
-# Gruvbox, to match Noctalia, with the border colours from Sway
+# Gruvbox, to match Noctalia
 [colors]
 background = "#282828FF"
 text_primary = "#EBDBB2FF"
@@ -54,7 +54,7 @@ duration_ms = 70
 [animation.dim_unfocused]
 duration_ms = 70
 
-# "dwindle" splits like Sway but cannot do tabs. "master" can, and Mod+T
+# "dwindle" splits windows but cannot do tabs. "master" can, and Mod+T
 # switches the current workspace between the two.
 [layout]
 mode = "dwindle"
@@ -64,7 +64,7 @@ gap = 10
 preserve_split = true
 
 # ---------------------------------------------------------------- Workspaces
-# One set of numbers across all screens, created when first used, as in Sway.
+# One set of numbers across all screens, created when first used.
 # Umbriel has no wildcard for this, so each connector is listed.
 [output.eDP-1]
 workspaces = "global"

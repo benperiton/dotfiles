@@ -68,8 +68,7 @@ packages:
       # Minimal installs have no emoji, and one patchy font for Chinese and Japanese
       - default-fonts-core-emoji
       - default-fonts-cjk-sans
-      # What Noctalia's panels talk to. All of this came with Fedora's Sway edition,
-      # so a minimal install would lack it.
+      # What Noctalia's panels talk to. A minimal install lacks all of it.
       - NetworkManager-wifi
       - bluez
       - upower

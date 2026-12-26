@@ -28,7 +28,7 @@ enable_community_templates = false
 [plugins]
 enabled = ["ben/ips"]
 
-# Two bars, laid out as Waybar's were
+# Two bars
 [bar]
 order = ["top", "bottom"]
 
