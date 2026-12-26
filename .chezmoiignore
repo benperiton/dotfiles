@@ -5,7 +5,6 @@ CLAUDE.md
 .local/bin/README.md
 {{- if eq .machine_type "headless" }}
 .config/umbriel
-.config/Thunar
 .config/noctalia
 .local/share/noctalia
 .config/sublime-text
@@ -16,7 +15,6 @@ CLAUDE.md
 .vscode
 .local/bin/winbox
 .local/bin/umbriel-screens
-.local/bin/preview
 .local/bin/open-terminal
 .local/bin/paste-picture
 .local/bin/subl

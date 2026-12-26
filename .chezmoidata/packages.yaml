@@ -48,15 +48,12 @@ packages:
       - greetd
       - noctalia-greeter # login screen, from Terra
       - imv # opens pictures, see mimeapps.list
-      # Quick look: Space in Thunar, or `preview FILE`, a script that needs gjs
-      - sushi
-      - gjs
       - wtype # presses the paste key for paste-picture
-      # Files: thumbnails, archives, network folders
-      - Thunar
-      - tumbler
-      - thunar-archive-plugin
-      - xarchiver
+      # Files: the file manager, then what it previews, unpacks and connects with
+      - luciole # from Terra; also the Open and Save windows of other apps
+      - glycin-loaders # more kinds of picture
+      - 7zip
+      - xdg-terminal-exec # Open Terminal Here
       - gvfs
       - gvfs-smb
       # Libraries WinBox needs; it is a plain download, so nothing pulls them in
@@ -100,9 +97,9 @@ packages:
       - gstreamer1-plugins-bad-freeworld
       - gstreamer1-plugins-ugly
       - gstreamer1-plugins-bad-free # includes VA-API, once gstreamer1-vaapi
-      # poppler-utils provides pdftoppm, used by the pptx-editing skill's
-      # render.sh to turn rendered slide PDFs into per-slide PNGs for visual
-      # verification. (python-pptx is in its own venv; LibreOffice is a flatpak.)
+      # poppler-utils provides pdftoppm, used by Luciole's PDF previews and by the
+      # pptx-editing skill's render.sh, to turn rendered slide PDFs into per-slide
+      # PNGs for visual verification. (python-pptx is in its own venv; LibreOffice is a flatpak.)
       - poppler-utils
       # Browsers, VS Code and Sublime Text are dnf packages, NOT Flatpaks.
       # Flatpak builds are sandboxed and break host integration. Editors lose the
