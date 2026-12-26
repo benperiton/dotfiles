@@ -182,11 +182,10 @@ name = "10"
 "submap[resize],Return" = "submap reset"
 "submap[resize],Escape" = "submap reset"
 
-# Screenshots: screen, window, region, and region to Claude on devbox
+# Screenshots: screen, window, region
 "Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 "Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
 "Ctrl+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
-"Mod+Print" = { action = "spawn $HOME/.local/bin/cc-shot", repeat = false }
 
 # Volume, media and brightness, through Noctalia so its pop-ups show
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }

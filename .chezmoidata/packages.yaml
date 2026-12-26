@@ -44,6 +44,8 @@ packages:
       - umbriel
       - xdg-desktop-portal-umbriel
       - noctalia
+      - greetd
+      - noctalia-greeter # login screen, from Terra
       - tuned-ppd # power profiles for the bar
       # The Secret Service: where apps keep passwords. Fedora 45 replaced
       # gnome-keyring with it. Script 09 enables it.
@@ -66,9 +68,10 @@ packages:
       - mako
       - wlogout
       - swappy
-      # Screenshots, clipboard and notifications, used by cc-shot
+      # Sway's screenshots, until Sway goes. Noctalia has its own.
       - grim
       - slurp
+      # Clipboard and notifications from scripts and Claude Code
       - wl-clipboard
       - libnotify
       # blueman provides blueman-applet, started from the sway config's exec

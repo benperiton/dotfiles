@@ -1,0 +1,61 @@
+#!/bin/bash
+{{- if ne .machine_type "headless" }}
+set -euo pipefail
+
+# Noctalia's login screen, run by greetd. It replaces SDDM from the next boot.
+# To go back: sudo systemctl disable greetd; sudo systemctl enable sddm
+if ! command -v noctalia-greeter-session &>/dev/null || ! rpm -q greetd &>/dev/null; then
+    echo "Noctalia greeter not installed, leaving the login screen alone"
+    exit 0
+fi
+
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+cat > "$work/greetd.toml" <<'EOF'
+# Written by chezmoi
+[terminal]
+vt = 1
+
+[default_session]
+command = "/usr/bin/noctalia-greeter-session"
+user = "greetd"
+EOF
+
+cat > "$work/greeter.toml" <<'EOF'
+# Written by chezmoi
+[session]
+default = "Umbriel"
+
+[user]
+default = "{{ .chezmoi.username }}"
+
+[appearance]
+scheme = "Gruvbox"
+theme_mode = "dark"
+
+[appearance.wallpaper]
+path = "/usr/local/share/backgrounds/loginscreen.jpg"
+fill_mode = "crop"
+
+[keyboard]
+layout = "gb"
+EOF
+
+# Copies only what differs
+# usage: put <from> <to> <owner>
+put() {
+    sudo cmp -s "$1" "$2" || sudo install -D -m 644 -o "$3" -g "$3" "$1" "$2"
+}
+put "$work/greetd.toml" /etc/greetd/config.toml root
+put "$work/greeter.toml" /var/lib/noctalia-greeter/greeter.toml greetd
+if [ -f "$HOME/.local/share/loginscreen.jpg" ]; then
+    put "$HOME/.local/share/loginscreen.jpg" /usr/local/share/backgrounds/loginscreen.jpg root
+fi
+
+if ! systemctl is-enabled --quiet greetd; then
+    echo "Switching the login screen to Noctalia from the next boot"
+    if systemctl is-enabled --quiet sddm 2>/dev/null; then sudo systemctl disable sddm; fi
+    sudo systemctl enable greetd
+fi
+{{- end }}

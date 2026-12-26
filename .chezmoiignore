@@ -23,7 +23,6 @@ CLAUDE.md
 .vscode
 .local/bin/sway-cheatsheet
 .local/bin/winbox
-.local/bin/cc-shot
 .local/bin/umbriel-screens
 .local/bin/subl
 .local/share/applications
