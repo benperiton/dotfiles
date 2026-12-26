@@ -50,6 +50,7 @@ packages:
       - oo7-daemon
       - pam_oo7
       - ghostty # from Terra
+      - ghostty-shell-integration # sets TERM for ssh; only a weak dependency
       - alacritty
       - NetworkManager
       # NetworkManager is only the daemon; nm-applet is a separate package and is
