@@ -26,19 +26,18 @@ if rpm -q ffmpeg-free &>/dev/null; then
     sudo dnf swap ffmpeg-free ffmpeg --allowerasing -y
 fi
 
-# Terra (Fyra Labs), for Umbriel, which Fedora does not package. includepkgs
-# limits it to the names listed, so it can never replace a Fedora package.
-if ! dnf repolist | grep -q '^terra '; then
-    sudo tee /etc/yum.repos.d/terra.repo > /dev/null <<'EOF'
+# Terra (Fyra Labs), for what Fedora does not package. includepkgs limits it to
+# the names listed, so it can never replace a Fedora package. Always rewritten,
+# so that additions to the list reach machines that already have the repo.
+sudo tee /etc/yum.repos.d/terra.repo > /dev/null <<'EOF'
 [terra]
 name=Terra $releasever
 baseurl=https://repos.fyralabs.com/terra$releasever
 enabled=1
 gpgcheck=1
 gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
-includepkgs=umbriel,xdg-desktop-portal-umbriel
+includepkgs=umbriel,xdg-desktop-portal-umbriel,ghostty,ghostty-terminfo,ghostty-shell-integration
 EOF
-fi
 
 # VS Code repo
 if ! dnf repolist | grep -q code; then

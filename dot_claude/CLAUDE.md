@@ -1,17 +1,14 @@
 # Global rules
 
 ## Environment
-- Shell is zsh on Fedora with the Sway/Wayland desktop. Sessions usually run
+- Fedora with the Umbriel/Wayland desktop. Your shell is Bash; Ben types in
+  Fish, so give Ben commands that work in Fish. Sessions usually run
   inside tmux, but not always; do not assume a tmux session exists before
   relying on it.
 
 ## Shell / search
-- `grep` is aliased to ripgrep (`rg`). Use ripgrep regex, not GNU/BSD grep:
-  alternation `a|b`, `+`, `?`, `{n,m}` and groups work with no flag. Never pass
-  `-E` (in `rg` it means `--encoding`, not extended-regex, and breaks the
-  command). Avoid grep-only constructs (BRE escapes `\(` `\{`, GNU `-G`/`-z`
-  semantics, `grep -r`/`-I`/`-n` flag habits that differ in `rg`).
-  - Wrong: `grep -E 'foo|bar'`   Right: `rg 'foo|bar'`
+- `grep` is GNU grep and `rg` is ripgrep; neither is aliased. Prefer `rg` for
+  searching code. Do not mix their flags: `-E` means `--encoding` in `rg`.
 
 ## Writing style
 - Never use em-dashes (—) or en-dashes (–) in any output: chat responses, code,

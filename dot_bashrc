@@ -1,0 +1,28 @@
+# Bash is the login shell, so ssh commands, mosh, scripts and AI agents get a
+# plain POSIX-style shell. Terminals Ben types in are handed to Fish below.
+# Keep this file small: aliases, prompt and completions belong in ~/.config/fish.
+
+[ -f /etc/bashrc ] && . /etc/bashrc
+
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) PATH="$PATH:$HOME/.local/bin" ;;
+esac
+export PATH EDITOR=nvim VISUAL=nvim
+
+# Only when the socket exists, so a stopped agent does not break ssh and git.
+[ -S "$XDG_RUNTIME_DIR/ssh-agent.socket" ] && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+
+# Hand over to Fish, but only for a terminal someone is typing in. Not for:
+#   bash -c, scripts, or the desktop login (not interactive, or has a command)
+#   AI agents (CLAUDECODE), or when asked not to (NO_FISH=1 bash)
+#   bash started from Fish on purpose
+#   devbox shell, nix develop and VS Code, which load this file from their own
+#   startup file and still have work to do after it
+if [[ $- == *i* && -z $BASH_EXECUTION_STRING && -z $CLAUDECODE && -z $NO_FISH ]] &&
+    [[ ${BASH_SOURCE[1]:-$HOME/.bash_profile} == */.bash_profile ]] &&
+    [[ $(cat "/proc/$PPID/comm" 2>/dev/null) != fish ]] &&
+    command -v fish >/dev/null; then
+    shopt -s execfail # stay in Bash if Fish cannot start
+    exec fish
+fi

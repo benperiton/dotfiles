@@ -77,8 +77,8 @@ name = "2"
 # This table replaces the built-in shortcuts, so anything not listed is off.
 [keybinds]
 # Apps and session
-"Mod+Return" = { action = "spawn alacritty", repeat = false }
-"Mod+Shift+Return" = { action = "spawn umbriel msg workspace-switch 7 --create; exec alacritty -e tmux", repeat = false }
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+Shift+Return" = { action = "spawn umbriel msg workspace-switch 7 --create; exec ghostty -e tmux", repeat = false }
 "Mod+Period" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Shift+Q" = { action = "window-close", repeat = false }

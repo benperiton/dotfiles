@@ -13,6 +13,7 @@ CLAUDE.md
 .config/sublime-text/**
 .config/Code
 .config/alacritty
+.config/ghostty
 .config/mako
 .config/rofi
 .config/swappy

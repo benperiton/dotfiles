@@ -5,6 +5,8 @@ packages:
     # Every machine, including headless
     base:
       - zsh
+      - fish
+      - zoxide
       - git
       - tmux
       - wireguard-tools
@@ -44,6 +46,7 @@ packages:
       # gnome-keyring with it. Script 09 enables it.
       - oo7-daemon
       - pam_oo7
+      - ghostty # from Terra
       - alacritty
       - NetworkManager
       # NetworkManager is only the daemon; nm-applet is a separate package and is

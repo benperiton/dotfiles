@@ -10,8 +10,8 @@ mkdir -p ~/Coding/projects/{ideas,personal}
 mkdir -p ~/Coding/projects/{ideas,forks}
 {{- end }}
 
-# Set default shell to zsh
-if [ "$SHELL" != "$(command -v zsh)" ] && command -v zsh &>/dev/null; then
-    echo "Changing default shell to zsh"
-    sudo chsh -s "$(command -v zsh)" "$USER"
+# Bash is the login shell; ~/.bashrc hands terminals to Fish.
+if [[ "$(getent passwd "$USER" | cut -d: -f7)" != */bash ]]; then
+    echo "Changing login shell to bash"
+    sudo chsh -s /usr/bin/bash "$USER"
 fi
