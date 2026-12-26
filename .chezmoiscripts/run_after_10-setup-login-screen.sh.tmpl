@@ -33,10 +33,20 @@ default = "{{ .chezmoi.username }}"
 [appearance]
 scheme = "Gruvbox"
 theme_mode = "dark"
+hide_logo = true
+scheme_selector_position = "hidden"
 
 [appearance.wallpaper]
 path = "/usr/local/share/backgrounds/loginscreen.jpg"
 fill_mode = "crop"
+blur = 0.5
+tint = 0.35
+
+[clock]
+time_format = "%H:%M"
+date_format = "%A %-d %B"
+time_font_size = 88
+date_font_size = 18
 
 [keyboard]
 layout = "gb"
