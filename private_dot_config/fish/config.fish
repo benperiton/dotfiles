@@ -12,6 +12,8 @@ status is-interactive; or exit
 set -g fish_greeting
 # Old prompts shrink to one arrow, as Powerlevel10k did.
 set -g fish_transient_prompt 1
+# Ctrl+L leaves no blank line above the prompt, as typing clear does.
+bind ctrl-l 'set -e __prompt_blank_line' scrollback-push repaint clear-screen
 
 # Abbreviations expand as you type, so history holds the real command.
 abbr -a ga git add
