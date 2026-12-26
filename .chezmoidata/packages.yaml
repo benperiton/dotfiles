@@ -102,6 +102,7 @@ packages:
       - code
       - sublime-text
       - firefox
+      - 1password # the app; bootstrap.sh adds its repo
 
     # Desktops and laptops, by role. Edge is Chromium-based, so it replaces
     # Chrome on work machines.
