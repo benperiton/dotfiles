@@ -1,0 +1,197 @@
+# Umbriel, set up to feel like the Sway config it sits beside.
+# Check edits with `umbriel config validate`; saving applies them.
+# Reference: https://docs.noctalia.dev/umbriel/
+
+[general]
+autostart = ["noctalia"]
+show_cheatsheet = false
+
+# With another screen attached, closing the lid turns the laptop panel off. On
+# its own the panel stays on, and logind suspends the machine.
+[events]
+lid_close = "[ $(umbriel outputs --json | jq length) -gt 1 ] && umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
+
+[input.keyboard]
+layout = "gb"
+
+[appearance]
+border_width = 1
+corner_radius = 0
+
+[appearance.shadow]
+enabled = false
+
+# Gruvbox, to match Noctalia, with the border colours from Sway
+[colors]
+background = "#282828FF"
+text_primary = "#EBDBB2FF"
+text_muted = "#A89984FF"
+accent_primary = "#FABD2FFF"
+accent_secondary = "#B8BB26FF"
+warning = "#FE8019FF"
+error = "#FB4934FF"
+
+[colors.border]
+focused = "#FFF8E7FF"
+unfocused = "#CC5500FF"
+
+[colors.tab_bar]
+active = "#FABD2FFF"
+active_text = "#282828FF"
+active_unfocused = "#504945FF"
+active_unfocused_text = "#EBDBB2FF"
+background = "#3C3836FF"
+text = "#A89984FF"
+
+# "dwindle" splits like Sway but cannot do tabs. "master" can, and Mod+T
+# switches the current workspace between the two.
+[layout]
+mode = "dwindle"
+gap = 10
+
+[layout.dwindle]
+preserve_split = true
+
+# ---------------------------------------------------------------- Workspaces
+# One set of numbers across all screens, created when first used, as in Sway.
+# Umbriel has no wildcard for this, so each connector is listed.
+[output.eDP-1]
+workspaces = "global"
+[output.DP-1]
+workspaces = "global"
+[output.DP-2]
+workspaces = "global"
+[output.HDMI-A-1]
+workspaces = "global"
+[output.HDMI-A-2]
+workspaces = "global"
+
+# Always present, so the window rules below can send apps to them.
+[[workspace]]
+name = "1"
+[[workspace]]
+name = "2"
+
+# ------------------------------------------------------------------ Shortcuts
+# This table replaces the built-in shortcuts, so anything not listed is off.
+[keybinds]
+# Apps and session
+"Mod+Return" = { action = "spawn alacritty", repeat = false }
+"Mod+Shift+Return" = { action = "spawn umbriel msg workspace-switch 7 --create; exec alacritty -e tmux", repeat = false }
+"Mod+Period" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Shift+Q" = { action = "window-close", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Shift+E" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Shift+C" = { action = "config-reload", repeat = false }
+"Mod+Slash" = { action = "cheatsheet-toggle", repeat = false }
+
+# Focus
+"Mod+H" = "window-focus-or-output-left"
+"Mod+J" = "window-focus-or-output-down"
+"Mod+K" = "window-focus-or-output-up"
+"Mod+L" = "window-focus-or-output-right"
+"Mod+Left" = "window-focus-or-output-left"
+"Mod+Down" = "window-focus-or-output-down"
+"Mod+Up" = "window-focus-or-output-up"
+"Mod+Right" = "window-focus-or-output-right"
+
+# Move
+"Mod+Shift+H" = "window-move-or-output-left"
+"Mod+Shift+J" = "window-move-or-output-down"
+"Mod+Shift+K" = "window-move-or-output-up"
+"Mod+Shift+L" = "window-move-or-output-right"
+"Mod+Shift+Left" = "window-move-or-output-left"
+"Mod+Shift+Down" = "window-move-or-output-down"
+"Mod+Shift+Up" = "window-move-or-output-up"
+"Mod+Shift+Right" = "window-move-or-output-right"
+
+# Workspaces
+"Mod+1" = "workspace-switch 1 --create"
+"Mod+2" = "workspace-switch 2 --create"
+"Mod+3" = "workspace-switch 3 --create"
+"Mod+4" = "workspace-switch 4 --create"
+"Mod+5" = "workspace-switch 5 --create"
+"Mod+6" = "workspace-switch 6 --create"
+"Mod+7" = "workspace-switch 7 --create"
+"Mod+8" = "workspace-switch 8 --create"
+"Mod+9" = "workspace-switch 9 --create"
+"Mod+0" = "workspace-switch 10 --create"
+"Mod+Shift+1" = "window-move-to-workspace-silent 1 --create"
+"Mod+Shift+2" = "window-move-to-workspace-silent 2 --create"
+"Mod+Shift+3" = "window-move-to-workspace-silent 3 --create"
+"Mod+Shift+4" = "window-move-to-workspace-silent 4 --create"
+"Mod+Shift+5" = "window-move-to-workspace-silent 5 --create"
+"Mod+Shift+6" = "window-move-to-workspace-silent 6 --create"
+"Mod+Shift+7" = "window-move-to-workspace-silent 7 --create"
+"Mod+Shift+8" = "window-move-to-workspace-silent 8 --create"
+"Mod+Shift+9" = "window-move-to-workspace-silent 9 --create"
+"Mod+Shift+0" = "window-move-to-workspace-silent 10 --create"
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+
+# Layout
+"Mod+E" = { action = "layout-toggle-split", repeat = false }
+"Mod+T" = { action = "workspace-set-layout toggle dwindle master", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+Space" = { action = "window-toggle-floating", repeat = false }
+"Mod+Space" = { action = "window-focus-switch-floating", repeat = false }
+
+# Scratchpad
+"Mod+Shift+grave" = { action = "window-toggle-scratchpad", repeat = false }
+"Mod+grave" = { action = "scratchpad-toggle", repeat = false }
+
+# Resize mode
+"Mod+R" = { action = "submap resize", repeat = false }
+"submap[resize],H" = "window-modify-primary-extent -0.02"
+"submap[resize],L" = "window-modify-primary-extent +0.02"
+"submap[resize],K" = "window-modify-secondary-extent -0.02"
+"submap[resize],J" = "window-modify-secondary-extent +0.02"
+"submap[resize],Left" = "window-modify-primary-extent -0.02"
+"submap[resize],Right" = "window-modify-primary-extent +0.02"
+"submap[resize],Up" = "window-modify-secondary-extent -0.02"
+"submap[resize],Down" = "window-modify-secondary-extent +0.02"
+"submap[resize],Return" = "submap reset"
+"submap[resize],Escape" = "submap reset"
+
+# Screenshots: screen, window, region, and region to Claude on devbox
+"Print" = { action = "spawn grim - | swappy -f -", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"Ctrl+Print" = { action = "spawn grim -g \"$(slurp)\" - | swappy -f -", repeat = false }
+"Mod+Print" = { action = "spawn $HOME/.local/bin/cc-shot", repeat = false }
+
+# Volume, media and brightness, through Noctalia so its pop-ups show
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# --------------------------------------------------------------- Window rules
+[[window_rule]]
+match.app_id = "^(org[.]mozilla[.])?firefox$"
+default_workspace = "1"
+
+[[window_rule]]
+match.app_id = "^sublime_text$"
+default_workspace = "2"
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]Umbriel(SharePicker|Shortcuts)$"
+default_floating = true
+default_floating_size_px = { width = 900, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_position = { x = 20, y = 20, anchor = "bottom_right" }

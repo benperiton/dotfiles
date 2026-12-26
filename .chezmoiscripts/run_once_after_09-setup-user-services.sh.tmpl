@@ -12,4 +12,13 @@ for svc in ssh-agent.service tmux.service; do
     fi
 done
 
+{{- if ne .machine_type "headless" }}
+
+# Password storage for apps. Installed by the Fedora 45 upgrade but left off.
+# Not started here: it unlocks with the login password, at the next login.
+if systemctl --user cat oo7-daemon.service &>/dev/null; then
+    systemctl --user enable oo7-daemon.service
+fi
+{{- end }}
+
 echo "User services configured"

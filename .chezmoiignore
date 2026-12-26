@@ -5,6 +5,8 @@ CLAUDE.md
 .local/bin/README.md
 {{- if eq .machine_type "headless" }}
 .config/sway
+.config/umbriel
+.config/noctalia
 .config/waybar
 .config/gammastep
 .config/sublime-text

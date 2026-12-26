@@ -1,0 +1,60 @@
+# Noctalia: bar, launcher, notifications, lock screen and idle.
+# Changes made in its settings window are saved to
+# ~/.local/state/noctalia/settings.toml and win over this file, so copy the
+# ones worth keeping back here. Reference: https://docs.noctalia.dev/noctalia/
+
+[shell]
+setup_wizard_enabled = false
+telemetry_enabled = false
+polkit_agent = true
+
+[theme]
+mode = "dark"
+source = "builtin"
+builtin = "Gruvbox"
+
+# Templates edit other programs' config files, which chezmoi also manages.
+[theme.templates]
+enable_builtin_templates = false
+enable_community_templates = false
+
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "top"
+margin_ends = 0
+radius = 0
+start = ["workspaces"]
+center = ["clock"]
+end = ["tray", "network", "bluetooth", "volume", "brightness", "battery", "power_profile", "notifications", "session"]
+
+[wallpaper.default]
+path = "~/.local/share/wallpaper.jpg"
+
+[lockscreen]
+wallpaper = "~/.local/share/lockscreen.jpg"
+lock_before_suspend = true
+
+# Lock after 10 minutes, screens off after 15
+[idle.behavior.lock]
+enabled = true
+timeout = 600
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 900
+
+[location]
+latitude = 51.5074
+longitude = -0.1278
+
+[nightlight]
+enabled = true
+temperature_day = 5700
+temperature_night = 3500
+
+# Off, because it sends the location to a weather service and shows it on the
+# lock screen.
+[weather]
+enabled = false

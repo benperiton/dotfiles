@@ -33,6 +33,17 @@ packages:
     # Desktops and laptops
     gui:
       - sway
+      # Umbriel is the compositor being tried beside Sway, with Noctalia as its
+      # bar, launcher, notifications, lock screen and idle handling. Umbriel and
+      # its portal (screen sharing) come from Terra, Noctalia from Fedora.
+      - umbriel
+      - xdg-desktop-portal-umbriel
+      - noctalia
+      - tuned-ppd # power profiles for the bar
+      # The Secret Service: where apps keep passwords. Fedora 45 replaced
+      # gnome-keyring with it. Script 09 enables it.
+      - oo7-daemon
+      - pam_oo7
       - alacritty
       - NetworkManager
       # NetworkManager is only the daemon; nm-applet is a separate package and is
