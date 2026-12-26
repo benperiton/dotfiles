@@ -5,6 +5,10 @@ set -euo pipefail
 # Run: curl -fsSLO https://raw.githubusercontent.com/benperiton/dotfiles/main/bootstrap.sh
 #      bash bootstrap.sh
 
+# The installer can leave the versions Fedora was released with, even online
+echo "==> Installing updates..."
+sudo dnf upgrade -y --refresh
+
 echo "==> Installing base dependencies..."
 sudo dnf install -y git openssh-server
 
@@ -54,4 +58,4 @@ fi
 echo "==> Applying dotfiles..."
 chezmoi init --apply benperiton
 
-echo "==> Done! Log out and back in for all changes to take effect."
+echo "==> Done! Reboot for the updates and all changes to take effect."

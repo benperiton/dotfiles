@@ -100,7 +100,7 @@ There is no build/test. Validation is done with chezmoi itself:
 - `chezmoi managed` / `chezmoi unmanaged` — what is / isn't tracked
 - `chezmoi re-add` — pull edits made directly in `$HOME` back into source state
 
-Fresh machine: `bootstrap.sh` (installs git/sshd, 1Password CLI + signin, chezmoi via dnf,
+Fresh machine: `bootstrap.sh` (installs updates, git/sshd, 1Password CLI + signin, chezmoi via dnf,
 then `chezmoi init --apply benperiton`).
 
 ## Repo meta (chezmoiignored — not deployed to $HOME)
