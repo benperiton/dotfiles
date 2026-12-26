@@ -136,9 +136,13 @@ try_wol_and_wait() {
   wait_for_devbox
 }
 
-# Inside Zellij, name this tab after the devbox until we disconnect, so it is
-# obvious which tab is remote. The dot is an emoji because the bar cannot
-# colour a single tab. Aimed at the tab by ID, as another may have focus.
+# Inside Zellij, name this tab after the devbox until we disconnect, with a light
+# that is green while it answers and red when it stops. Each connection looks
+# after its own tab, aimed at by ID as another may have focus. The light is an
+# emoji because the bar cannot colour part of a tab's name.
+UP="🟢"
+DOWN="🔴"
+
 name_tab() {
   [[ -n "${ZELLIJ:-}" ]] || return 0
   local info
@@ -148,11 +152,38 @@ name_tab() {
   [[ -n "$info" ]] || return 0
   TAB_ID="${info%% *}"
   TAB_NAME="${info#* }"
-  zellij action rename-tab --tab-id "$TAB_ID" "🔴 $DEVBOX" >/dev/null 2>&1 || return 0
+  set_light "$UP" || return 0
+  watch_connection </dev/null >/dev/null 2>&1 &
+  WATCHER=$!
   trap restore_tab EXIT
 }
 
+set_light() {
+  zellij action rename-tab --tab-id "$TAB_ID" "$1 "$'\ueb39 '"$DEVBOX" >/dev/null 2>&1
+}
+
+# Two misses in a row turn it red, so one lost ping does not flicker. Pings
+# neither wake the devbox nor count as activity for its autosuspend.
+watch_connection() {
+  local host light="$UP" now misses=0
+  host="$(resolve_host)"
+  while sleep 5 && kill -0 $$; do
+    now="$light"
+    if timeout 4 ping -c1 -W2 "${host:-$DEVBOX}"; then
+      misses=0
+      now="$UP"
+    elif (( ++misses >= 2 )); then
+      now="$DOWN"
+    fi
+    if [[ "$now" != "$light" ]] && set_light "$now"; then
+      light="$now"
+    fi
+  done
+}
+
 restore_tab() {
+  kill "$WATCHER" 2>/dev/null || true
+  wait "$WATCHER" 2>/dev/null || true
   if [[ "$TAB_NAME" =~ ^Tab\ #[0-9]+$ ]]; then
     zellij action undo-rename-tab --tab-id "$TAB_ID" >/dev/null 2>&1 || true
   else
