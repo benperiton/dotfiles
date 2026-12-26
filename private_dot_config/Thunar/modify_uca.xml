@@ -24,6 +24,8 @@ if [[ $file != *'<unique-id>preview-1</unique-id>'* ]]; then
 '
     file=${file/'</actions>'/"$action</actions>"}
 fi
+# Thunar's own way of finding a terminal needs xfce4-settings
+file=${file/'exo-open --working-directory %f --launch TerminalEmulator'/'ghostty --working-directory=%f'}
 # Installed before `preview` existed
 file=${file/'<command>sushi %f</command>'/'<command>preview %f</command>'}
 printf '%s\n' "$file"

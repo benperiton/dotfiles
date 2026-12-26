@@ -2,8 +2,7 @@
 {{- if ne .machine_type "headless" }}
 set -euo pipefail
 
-# Noctalia's login screen, run by greetd. It replaces SDDM from the next boot.
-# To go back: sudo systemctl disable greetd; sudo systemctl enable sddm
+# Noctalia's login screen, run by greetd
 if ! command -v noctalia-greeter-session &>/dev/null || ! rpm -q greetd &>/dev/null; then
     echo "Noctalia greeter not installed, leaving the login screen alone"
     exit 0
@@ -64,7 +63,6 @@ fi
 
 if ! systemctl is-enabled --quiet greetd; then
     echo "Switching the login screen to Noctalia from the next boot"
-    if systemctl is-enabled --quiet sddm 2>/dev/null; then sudo systemctl disable sddm; fi
     sudo systemctl enable greetd
 fi
 {{- end }}

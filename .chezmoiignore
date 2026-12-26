@@ -4,25 +4,15 @@ docs
 CLAUDE.md
 .local/bin/README.md
 {{- if eq .machine_type "headless" }}
-.config/sway
 .config/umbriel
 .config/Thunar
-.config/autostart
 .config/noctalia
-.config/waybar
-.config/gammastep
 .config/sublime-text
 .config/sublime-text/**
 .config/Code
-.config/alacritty
 .config/ghostty
-.config/mako
-.config/rofi
-.config/swappy
-.config/swaylock
 .config/mimeapps.list
 .vscode
-.local/bin/sway-cheatsheet
 .local/bin/winbox
 .local/bin/umbriel-screens
 .local/bin/preview
@@ -37,6 +27,10 @@ CLAUDE.md
 .local/share/wallpaper.jpg
 .local/share/lockscreen.jpg
 .local/share/loginscreen.jpg
+{{- else }}
+# Zellij replaced tmux here; the devbox still runs it
+.config/tmux
+.config/systemd/user/tmux.service
 {{- end }}
 {{- if eq .machine_role "work" }}
 .local/bin/dbc

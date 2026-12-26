@@ -4,11 +4,10 @@ packages:
   dnf:
     # Every machine, including headless
     base:
-      - zsh
       - fish
       - zoxide
       - git
-      - tmux
+      - tmux # the devbox's sessions, and Claude Code's agent teams
       - zellij # from Terra
       - mise # from Terra
       - gcc-c++
@@ -37,8 +36,7 @@ packages:
 
     # Desktops and laptops
     gui:
-      - sway
-      # Umbriel is the compositor being tried beside Sway, with Noctalia as its
+      # Umbriel is the compositor, with Noctalia as its
       # bar, launcher, notifications, lock screen and idle handling. Umbriel and
       # its portal (screen sharing) come from Terra, Noctalia from Fedora.
       - umbriel
@@ -70,6 +68,8 @@ packages:
       - upower
       - xdg-desktop-portal-gtk
       - xdg-utils
+      - xdg-user-dirs
+      - pavucontrol # sound settings Noctalia's panel lacks, like headset modes
       - tuned-ppd # power profiles for the bar
       # The Secret Service: where apps keep passwords. Fedora 45 replaced
       # gnome-keyring with it. Script 09 enables it.
@@ -77,34 +77,13 @@ packages:
       - pam_oo7
       - ghostty # from Terra
       - ghostty-shell-integration # sets TERM for ssh; only a weak dependency
-      - alacritty
       - NetworkManager
-      # NetworkManager is only the daemon; nm-applet is a separate package and is
-      # the sole GUI for joining a network here, since waybar has no network
-      # module. It needs no sway exec: the package ships
-      # /etc/xdg/autostart/nm-applet.desktop, which systemd's XDG autostart
-      # generator turns into app-nm\x2dapplet@autostart.service. Script 06
-      # provisions the home SSID from 1Password, so a rebuild gets online
-      # unattended at home; this is what covers every other network.
-      - network-manager-applet
+      - nm-connection-editor # VPNs and anything Noctalia's network panel cannot edit
       - flatpak
-      - gammastep
-      - mako
-      - wlogout
-      - swappy
-      # Sway's screenshots, until Sway goes. Noctalia has its own.
-      - grim
-      - slurp
+      - slurp # colour pickers in apps, through Umbriel's portal
       # Clipboard and notifications from scripts and Claude Code
       - wl-clipboard
       - libnotify
-      # blueman provides blueman-applet, started from the sway config's exec
-      # block; its tray icon is how devices get paired and connected on these
-      # machines. Not a weak dep of anything we install, and script 01 runs dnf
-      # with install_weak_deps=False, so it has to be listed explicitly or the
-      # sway exec silently points at a missing binary. (The AirPods-specific
-      # controller/codec setup lives in script 10.)
-      - blueman
       - ffmpeg
       - gstreamer1-plugins-bad-freeworld
       - gstreamer1-plugins-ugly

@@ -1,6 +1,6 @@
 {
-	// Matches the terminal (alacritty) typeface and size; see
-	// private_dot_config/alacritty/alacritty.toml.
+	// Matches the terminal (Ghostty) typeface and size; see
+	// private_dot_config/ghostty/config.
 	"font_face": "FiraCode Nerd Font Mono",
 	"font_size": 12,
 	"ignored_packages":

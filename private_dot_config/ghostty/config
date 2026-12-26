@@ -24,7 +24,7 @@ confirm-close-surface = false
 # New line in Claude Code
 keybind = shift+enter=text:\x1b\r
 
-# Gruvbox dark, the same values as Alacritty
+# Gruvbox dark
 background = 282828
 foreground = ebdbb2
 palette = 0=#282828
