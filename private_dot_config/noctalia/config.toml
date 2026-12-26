@@ -28,6 +28,7 @@ order = ["top", "bottom"]
 [bar.top]
 position = "top"
 thickness = 30
+widget_spacing = 16
 margin_ends = 0
 radius = 0
 start = ["workspaces"]
@@ -37,6 +38,7 @@ end = ["volume", "brightness", "notifications", "session"]
 [bar.bottom]
 position = "bottom"
 thickness = 30
+widget_spacing = 16
 margin_ends = 0
 radius = 0
 start = ["network"]
