@@ -46,6 +46,7 @@ packages:
       - noctalia
       - greetd
       - noctalia-greeter # login screen, from Terra
+      - imv # opens pictures, see mimeapps.list
       - tuned-ppd # power profiles for the bar
       # The Secret Service: where apps keep passwords. Fedora 45 replaced
       # gnome-keyring with it. Script 09 enables it.
