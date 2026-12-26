@@ -34,6 +34,10 @@ CLAUDE.md
 {{- if eq .machine_role "work" }}
 .local/bin/dbc
 {{- end }}
+{{- if or (eq .machine_type "headless") (eq .machine_role "work") }}
+# Only personal desktops and laptops run Syncthing
+Pictures
+{{- end }}
 
 # Work laptop: deploy these defaults once, then never overwrite local changes.
 # stat-guarded — a path is only ignored *after* it already exists, so a fresh

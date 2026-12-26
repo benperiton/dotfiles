@@ -1,0 +1,57 @@
+#!/bin/bash
+{{- if and (ne .machine_type "headless") (eq .machine_role "personal") }}
+set -euo pipefail
+
+# Syncthing talks only to machines on the home network or its VPN, never to
+# Syncthing's public servers. Its config.xml is not in this repo: it holds an API
+# key, and Syncthing rewrites it. Script 09 starts the service.
+
+# On a first start it needs a moment to create its config
+for _ in {1..30}; do
+    syncthing cli show version &>/dev/null && break
+    sleep 1
+done
+
+set_option() {
+    if [ "$(syncthing cli config options "$1" get)" != "$2" ]; then
+        echo "Syncthing: $1 = $2"
+        syncthing cli config options "$1" set -- "$2"
+    fi
+}
+
+set_option global-ann-enabled false     # public discovery servers
+set_option relays-enabled false         # public relays
+set_option natenabled false             # opening router ports, and public STUN servers
+set_option crenabled false                # crash reports
+set_option uraccepted -1                # usage reports: declined
+set_option auto-upgrade-intervalh 0     # dnf updates it
+{{- if eq .machine_type "laptop" }}
+
+# The hub, and the folders to sync with it. Anything already set up is left alone.
+HUB_ID={{ onepasswordRead "op://ben-dotfiles/dotfiles-syncthing/hub-id" | quote }}
+HUB_ADDRESS={{ onepasswordRead "op://ben-dotfiles/dotfiles-syncthing/hub-address" | quote }}
+
+if [[ "$(syncthing cli config devices list)" != *"$HUB_ID"* ]]; then
+    echo "Syncthing: adding the hub"
+    # "dynamic" also finds it by local broadcast
+    syncthing cli config devices add --device-id "$HUB_ID" --name hub \
+        --addresses "$HUB_ADDRESS" --addresses dynamic
+fi
+
+add_folder() {
+    if [[ "$(syncthing cli config folders list)" != *"$1"* ]]; then
+        echo "Syncthing: adding $2"
+        syncthing cli config folders add --id "$1" --label "$2" --path "$3"
+        # Stop before the disk is full. The web page sets this by default, the CLI does not.
+        syncthing cli config folders "$1" min-disk-free value set 1
+        syncthing cli config folders "$1" min-disk-free unit set %
+        syncthing cli config folders "$1" devices add --device-id "$HUB_ID"
+    fi
+}
+
+# The IDs are the hub's. Pictures/.stignore keeps screenshots out.
+add_folder uxpmi-jwvtr "Ben - Documents" "$HOME/Documents"
+add_folder 5feuf-w3qyk "Ben - Pictures" "$HOME/Pictures"
+add_folder uwolk-qsz9q "Ben - Videos" "$HOME/Videos"
+{{- end }}
+{{- end }}

@@ -127,6 +127,7 @@ packages:
     # Chrome on work machines.
     gui_personal:
       - google-chrome-stable
+      - syncthing # script 09 starts it; pairs with the hub at home
     gui_work:
       - microsoft-edge-stable
 

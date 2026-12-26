@@ -1,0 +1,21 @@
+#!/bin/bash
+{{- if and (eq .machine_role "personal") (eq .machine_type "laptop") }}
+set -euo pipefail
+
+# Syncthing's device ID comes from this key pair. Putting it back before the first
+# start (script 09) means the hub still knows the laptop after a reinstall. Laptop
+# only: two machines must never share an ID.
+DIR="$HOME/.local/state/syncthing"
+
+if [ -e "$DIR/key.pem" ] || [ -e "$DIR/cert.pem" ]; then
+    echo "Syncthing already has a key, leaving it alone"
+    exit 0
+fi
+
+echo "Restoring Syncthing's key"
+mkdir -p "$DIR"
+chmod 700 "$DIR"
+umask 077
+printf '%b\n' {{ onepasswordRead "op://ben-dotfiles/dotfiles-syncthing/vimes.cert" | quote }} > "$DIR/cert.pem"
+printf '%b\n' {{ onepasswordRead "op://ben-dotfiles/dotfiles-syncthing/vimes.key" | quote }} > "$DIR/key.pem"
+{{- end }}

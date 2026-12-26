@@ -55,8 +55,9 @@ never match the block, so they always track the repo.
 `chezmoi apply`/`init` or rendering fails. Secrets come via
 `onepasswordRead "op://<vault>/<item>/<field>"`, where `<vault>` is `.df_vault`
 (role-dependent). Mode is `account` (`.chezmoi.toml.tmpl`). Used in: `dot_gitconfig.tmpl`
-(name/email), `private_dot_ssh/config.tmpl` (host blocks), and
-`.chezmoiscripts/run_once_before_05-setup-ssh-keys.sh.tmpl` (key material). Adding any new
+(name/email), `private_dot_ssh/config.tmpl` (host blocks),
+`.chezmoiscripts/run_once_before_05-setup-ssh-keys.sh.tmpl` (key material), and scripts 04 and 16
+(Syncthing: the laptop's key, and the hub's address and ID, which stay out of this public repo). Adding any new
 `onepasswordRead` means the corresponding item must exist in **both** the `ben-dotfiles`
 and `Employee` vaults if the path is role-generic.
 
