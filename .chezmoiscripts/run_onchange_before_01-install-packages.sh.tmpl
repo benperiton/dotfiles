@@ -23,7 +23,7 @@ baseurl=https://repos.fyralabs.com/terra$releasever
 enabled=1
 gpgcheck=1
 gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
-includepkgs=umbriel,xdg-desktop-portal-umbriel,ghostty,ghostty-terminfo,ghostty-shell-integration,zellij
+includepkgs=umbriel,xdg-desktop-portal-umbriel,ghostty,ghostty-terminfo,ghostty-shell-integration,zellij,mise
 EOF
 
 {{- if ne .machine_type "headless" }}
@@ -104,14 +104,6 @@ if ! command -v claude &>/dev/null; then
     echo "Installing Claude Code..."
     if ! ( set -eo pipefail; curl -fsSL https://claude.ai/install.sh | bash ); then
         echo "WARNING: Claude Code install failed — skipping" >&2
-    fi
-fi
-
-# Install Devbox
-if ! command -v devbox &>/dev/null; then
-    echo "Installing Devbox..."
-    if ! ( set -eo pipefail; curl -fsSL https://get.jetify.com/devbox | bash ); then
-        echo "WARNING: Devbox install failed — skipping" >&2
     fi
 fi
 

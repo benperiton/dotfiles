@@ -67,7 +67,7 @@ and `Employee` vaults if the path is role-generic.
   `.chezmoidata/packages.yaml` re-run the install scripts)
 
 Provisioning is idempotent: scripts check `rpm -q` / `command -v` / `systemctl is-enabled`
-before acting. Internet-fetched optional tools (Claude Code, Devbox, jj) run in subshells
+before acting. Internet-fetched optional tools (Claude Code, jj) run in subshells
 and **warn-and-continue** on failure so a restricted network doesn't abort provisioning.
 
 **Package lists** (dnf and Flatpak) live in `.chezmoidata/packages.yaml`. Scripts 01 and

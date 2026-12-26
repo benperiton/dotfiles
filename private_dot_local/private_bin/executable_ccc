@@ -4,8 +4,8 @@ set -euo pipefail
 # ccc — ClaudeCodeConnect
 # Runs Claude Code in a sandboxed Docker container scoped to the current directory.
 # Uses Max plan OAuth auth — tokens persist via mounted ~/.claude.
-# Supports devbox projects — if devbox.json is found, installs and enters devbox shell.
-# Nix store is cached in a Docker volume so devbox packages persist between runs.
+# If the project has a mise.toml, its tools are installed first. They are kept in
+# a Docker volume between runs.
 #
 # Usage: ccc [claude args...]
 #   e.g. ccc
@@ -31,8 +31,8 @@ if [ -n "${HOST_UID:-}" ] && [ "$(id -u node)" != "$HOST_UID" ]; then
   groupmod -g "${HOST_GID:-$HOST_UID}" node 2>/dev/null || true
 fi
 
-# Fix nix store ownership on first run (volume starts as root)
-chown -R node:node /nix 2>/dev/null || true
+# Fix ownership on first run (volumes start as root)
+chown -R node:node /home/node/.local 2>/dev/null || true
 chown -R node:node /home/node/.cache 2>/dev/null || true
 chown -R node:node /home/node/.claude 2>/dev/null || true
 
@@ -58,18 +58,11 @@ WORKDIR /workspace
 
 RUN mkdir -p /usr/local/share/npm-global && chown -R node:node /usr/local/share
 ENV NPM_CONFIG_PREFIX=/usr/local/share/npm-global
-ENV PATH=/nix/var/nix/profiles/default/bin:/home/node/.local/bin:/usr/local/share/npm-global/bin:$PATH
+ENV PATH=/home/node/.local/bin:/usr/local/share/npm-global/bin:$PATH
 ENV SHELL=/bin/bash
-ENV NIX_CONF_DIR=/etc/nix
 
-# Install nix (single-user mode, no daemon)
-RUN curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | \
-  sh -s -- install linux --no-confirm --init none && \
-  chown -R node:node /nix
-
-# Install devbox
-RUN curl -fsSL https://get.jetify.com/devbox | bash -s -- -f && \
-  chmod a+rx /usr/local/bin/devbox
+# Install mise
+RUN curl -fsSL https://mise.run | MISE_INSTALL_PATH=/usr/local/bin/mise sh
 
 # Install Claude Code via npm (native installer doesn't work in Docker)
 USER node
@@ -138,9 +131,9 @@ docker_args=(
   --cpus 2
 )
 
-# Cache nix store and devbox state between runs
-docker_args+=(-v ccc-nix-store:/nix)
-docker_args+=(-v ccc-devbox-cache:/home/node/.cache)
+# Keep mise's tools and caches between runs
+docker_args+=(-v ccc-mise:/home/node/.local/share/mise)
+docker_args+=(-v ccc-cache:/home/node/.cache)
 
 # Make cc-shot screenshots visible inside the sandbox so Claude Code can read
 # pasted /home/ben/.cache/cc-shots/*.png paths (/home/ben -> /home/node symlink)
@@ -157,10 +150,10 @@ if [[ -n "${SSH_AUTH_SOCK:-}" ]]; then
   docker_args+=(-v "$SSH_AUTH_SOCK":/ssh-agent -e SSH_AUTH_SOCK=/ssh-agent)
 fi
 
-# If the project has devbox.json, bootstrap devbox then run claude inside it
-if [[ -f "$PWD/devbox.json" ]]; then
-  exec docker "${docker_args[@]}" "$CCC_IMAGE" \
-    sh -c 'devbox install --quiet && eval "$(devbox shellenv --pure=false)" && claude --dangerously-skip-permissions "$@"' _ "$@"
+# If the project has a mise.toml, install its tools and run claude with them
+if [[ -f "$PWD/mise.toml" ]]; then
+  exec docker "${docker_args[@]}" -e MISE_TRUSTED_CONFIG_PATHS="$PWD" "$CCC_IMAGE" \
+    sh -c 'mise install && exec mise exec -- claude --dangerously-skip-permissions "$@"' _ "$@"
 else
   exec docker "${docker_args[@]}" "$CCC_IMAGE" claude --dangerously-skip-permissions "$@"
 fi

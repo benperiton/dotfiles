@@ -10,6 +10,8 @@ packages:
       - git
       - tmux
       - zellij # from Terra
+      - mise # from Terra
+      - gcc-c++
       - wireguard-tools
       - mosh
       - ripgrep

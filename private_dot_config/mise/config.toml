@@ -1,0 +1,4 @@
+# Projects say which tools they need in their own mise.toml. Nothing is global.
+[settings]
+# Skip releases younger than a week, the same rule as npm (~/.npmrc).
+minimum_release_age = "7d"

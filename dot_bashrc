@@ -8,6 +8,12 @@ case ":$PATH:" in
     *":$HOME/.local/bin:"*) ;;
     *) PATH="$PATH:$HOME/.local/bin" ;;
 esac
+# Project tools from mise, for shells that never show a prompt (scripts, AI
+# agents, VS Code). Each shim runs the version the current folder asks for.
+case ":$PATH:" in
+    *":$HOME/.local/share/mise/shims:"*) ;;
+    *) PATH="$HOME/.local/share/mise/shims:$PATH" ;;
+esac
 export PATH EDITOR=nvim VISUAL=nvim
 
 # Only when the socket exists, so a stopped agent does not break ssh and git.
