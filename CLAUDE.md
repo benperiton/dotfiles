@@ -101,5 +101,6 @@ then `chezmoi init --apply benperiton`).
 
 `bootstrap.sh`, `docs/`, and this `CLAUDE.md` are listed in `.chezmoiignore` so they live
 in the repo without landing in `$HOME`. `docs/superpowers/{plans,specs}/` holds design
-docs and implementation plans from the superpowers workflow; check there for the rationale
-behind larger changes before reworking them.
+docs and implementation plans, but is git-ignored: it exists only on the machine they were
+written on. Never commit them, as this repo is public. Where present, check there for the
+rationale behind larger changes before reworking them.
