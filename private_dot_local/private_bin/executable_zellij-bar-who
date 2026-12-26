@@ -6,17 +6,26 @@
 user=$USER host=${HOSTNAME%%.*}
 
 pane=$(zellij action list-clients 2>/dev/null | awk 'NR == 2 { sub("terminal_", "", $2); print $2 }')
+# Reads /proc directly rather than calling ps and pgrep, as this runs so often
 if [[ $pane =~ ^[0-9]+$ ]]; then
     # The pane's shell is the server's child that was given this pane number
-    for pid in $(pgrep -P "$PPID"); do
-        if grep -qzx "ZELLIJ_PANE_ID=$pane" "/proc/$pid/environ" 2>/dev/null; then
-            foreground=$(ps -o tpgid= -p "$pid" | tr -d ' ')
+    for pid in $(cat "/proc/$PPID/task/"*/children 2>/dev/null); do
+        mapfile -d '' -t env 2>/dev/null < "/proc/$pid/environ" || continue
+        if [[ " ${env[*]} " == *" ZELLIJ_PANE_ID=$pane "* ]]; then
+            read -r stat < "/proc/$pid/stat"
+            read -r _ _ _ _ _ foreground _ <<< "${stat##*) }"
             break
         fi
     done
 fi
-if [[ -n ${foreground:-} ]] && read -r owner name < <(ps -o user:32=,comm= -p "$foreground"); then
-    user=$owner
+# dbc keeps running around mosh, so look for the client among what it started
+if [[ -n ${foreground:-} ]]; then
+    for pid in $(cat "/proc/$foreground/task/"*/children 2>/dev/null); do
+        read -r name 2>/dev/null < "/proc/$pid/comm" && [[ $name == mosh-client ]] && foreground=$pid
+    done
+fi
+if [[ -n ${foreground:-} ]] && read -r name 2>/dev/null < "/proc/$foreground/comm"; then
+    [[ -O /proc/$foreground ]] || user=$(stat -c %U "/proc/$foreground")
     mapfile -d '' -t args < "/proc/$foreground/cmdline"
     case $name in
     ssh)

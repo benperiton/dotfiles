@@ -136,10 +136,42 @@ try_wol_and_wait() {
   wait_for_devbox
 }
 
+# Inside Zellij, name this tab after the devbox until we disconnect, so it is
+# obvious which tab is remote. The dot is an emoji because the bar cannot
+# colour a single tab. Aimed at the tab by ID, as another may have focus.
+name_tab() {
+  [[ -n "${ZELLIJ:-}" ]] || return 0
+  local info
+  info=$(zellij action list-panes --json 2>/dev/null \
+    | jq -r --arg pane "${ZELLIJ_PANE_ID:-}" \
+      '.[] | select((.is_plugin | not) and (.id | tostring) == $pane) | "\(.tab_id) \(.tab_name)"') || return 0
+  [[ -n "$info" ]] || return 0
+  TAB_ID="${info%% *}"
+  TAB_NAME="${info#* }"
+  zellij action rename-tab --tab-id "$TAB_ID" "🔴 $DEVBOX" >/dev/null 2>&1 || return 0
+  trap restore_tab EXIT
+}
+
+restore_tab() {
+  if [[ "$TAB_NAME" =~ ^Tab\ #[0-9]+$ ]]; then
+    zellij action undo-rename-tab --tab-id "$TAB_ID" >/dev/null 2>&1 || true
+  else
+    zellij action rename-tab --tab-id "$TAB_ID" "$TAB_NAME" >/dev/null 2>&1 || true
+  fi
+}
+
 # --- main ---
 
 LOCAL_NAME="${DEVTIME_NAME:-$(get_local_name)}"
-SESSION="$(sanitize "$LOCAL_NAME")-remote"
+SESSION="$(sanitize "$LOCAL_NAME")"
+# DBC_MUX=tmux opens the old tmux session instead
+DBC_MUX="${DBC_MUX:-zellij}"
+if [[ "$DBC_MUX" == tmux ]]; then
+  SESSION+="-remote"
+  REMOTE=(tmux new-session -A -s "$SESSION")
+else
+  REMOTE=(zellij attach --create "$SESSION")
+fi
 
 if on_home_lan; then
   # We're on the home network
@@ -166,5 +198,7 @@ else
 fi
 
 wait_for_ssh
-echo "devtime: connecting to ${DEVBOX} (session: ${SESSION})..." >&2
-exec mosh "$DEVBOX" -- tmux new-session -A -s "$SESSION"
+echo "devtime: connecting to ${DEVBOX} (${DBC_MUX} session: ${SESSION})..." >&2
+name_tab
+# Not exec: the tab gets its name back afterwards
+mosh "$DEVBOX" -- "${REMOTE[@]}"

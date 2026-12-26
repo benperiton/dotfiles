@@ -2,7 +2,7 @@
 
 ## dbc (devbox-connect)
 
-Connects to the devbox via mosh+tmux. Handles WoL if the box is asleep.
+Connects to the devbox via mosh+Zellij (`DBC_MUX=tmux` for the old tmux session). Handles WoL if the box is asleep.
 
 ### Remote WoL over VPN
 

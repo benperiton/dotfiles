@@ -84,7 +84,7 @@ downloads with a 168h `refreshPeriod`; force a refresh with `chezmoi apply --ref
 **Developer tools** come from mise. The global list is `private_dot_config/mise/config.toml`
 (installed by script 13); everything else belongs in each project's own `mise.toml`.
 
-**Terminal multiplexers:** Zellij on desktops and laptops, tmux only on `headless`.
+**Terminal multiplexers:** Zellij everywhere; `headless` also keeps tmux for now. `dbc` opens Zellij on the devbox.
 
 ## Commands
 

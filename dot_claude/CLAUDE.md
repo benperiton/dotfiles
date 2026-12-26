@@ -6,9 +6,9 @@
 - The laptop runs the Umbriel compositor (Wayland) with the Noctalia shell, in
   Ghostty. Your shell is Bash; Ben types in Fish, so give Ben commands that work
   in Fish.
-- Terminal sessions: Zellij on the laptop, tmux on the devbox (reached with
-  `dbc`). Either may be absent, so check `$ZELLIJ` or `$TMUX` before relying on
-  one.
+- Terminal sessions: Zellij on the laptop and on the devbox (reached with `dbc`),
+  though the devbox may still have older tmux sessions. Either may be absent, so
+  check `$ZELLIJ` or `$TMUX` before relying on one.
 - Project tools (Node, Python and so on) come from mise, listed in the project's
   `mise.toml`. Biome is installed globally for formatting and linting JavaScript,
   TypeScript, JSON and CSS; follow the project's own formatter if it has one.
