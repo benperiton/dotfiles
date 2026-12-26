@@ -56,6 +56,9 @@ packages:
       - xarchiver
       - gvfs
       - gvfs-smb
+      # Libraries WinBox needs; it is a plain download, so nothing pulls them in
+      - xcb-util-image
+      - xcb-util-keysyms
       # Video and sound
       - mpv
       - gstreamer1-plugin-libav
