@@ -183,9 +183,9 @@ name = "10"
 "submap[resize],Escape" = "submap reset"
 
 # Screenshots: screen, window, region, and region to Claude on devbox
-"Print" = { action = "spawn grim - | swappy -f -", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 "Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
-"Ctrl+Print" = { action = "spawn grim -g \"$(slurp)\" - | swappy -f -", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Print" = { action = "spawn $HOME/.local/bin/cc-shot", repeat = false }
 
 # Volume, media and brightness, through Noctalia so its pop-ups show

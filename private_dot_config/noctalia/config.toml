@@ -8,6 +8,10 @@ setup_wizard_enabled = false
 telemetry_enabled = false
 polkit_agent = true
 
+# Screenshots are saved and copied. The notification has an Annotate button.
+[shell.screenshot]
+directory = "~/Pictures/Screenshots"
+
 [shell.animation]
 speed = 3.0
 

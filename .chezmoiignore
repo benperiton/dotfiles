@@ -6,6 +6,7 @@ CLAUDE.md
 {{- if eq .machine_type "headless" }}
 .config/sway
 .config/umbriel
+.config/autostart
 .config/noctalia
 .config/waybar
 .config/gammastep
