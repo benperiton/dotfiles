@@ -48,6 +48,7 @@ end = ["tray", "bluetooth", "battery", "battery-time", "power_profile"]
 # Empty workspaces blend into the bar; only the current and used ones light up.
 [widget.workspaces]
 empty_color = "surface"
+active_pill_size = 1.0 # same width as the others
 max_label_chars = 2
 
 [widget.clock]
