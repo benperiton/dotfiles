@@ -105,8 +105,8 @@ name = "10"
 # commands a script with a clear name.
 [keybinds]
 # Apps and session
-"Mod+Return" = { action = "spawn open-terminal zellij", repeat = false }
-"Mod+Shift+Return" = { action = "spawn open-terminal", repeat = false }
+"Mod+Return" = { action = "spawn open-terminal", repeat = false }
+"Mod+Shift+Return" = { action = "spawn open-terminal zellij", repeat = false }
 "Mod+Period" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Shift+V" = { action = "spawn paste-picture", repeat = false } # a copied picture, into Claude on the devbox
