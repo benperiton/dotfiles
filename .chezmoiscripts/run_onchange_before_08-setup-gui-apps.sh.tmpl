@@ -30,29 +30,5 @@ if [ ${#MISSING[@]} -gt 0 ]; then
     sudo flatpak install -y flathub "${MISSING[@]}"
 fi
 
-# Remove Flatpaks superseded by the dnf installs in script 01 (browsers, VS
-# Code, Sublime Text). Keeps an already-provisioned machine consistent after the
-# move to dnf, and completes the migration off the unmaintained Sublime Flathub
-# build. Idempotent: only uninstalls Flatpaks actually present. Sandbox data
-# under ~/.var/app is left in place; remove it by hand once you've confirmed the
-# dnf build works (e.g. rm -rf ~/.var/app/com.sublimetext.three).
-REMOVE_FLATPAKS=(
-    com.sublimetext.three
-    org.mozilla.firefox
-    com.google.Chrome
-    com.microsoft.Edge
-    com.visualstudio.code
-)
-TO_REMOVE=()
-for app in "${REMOVE_FLATPAKS[@]}"; do
-    if flatpak info --user "$app" &>/dev/null || flatpak info --system "$app" &>/dev/null; then
-        TO_REMOVE+=("$app")
-    fi
-done
-if [ ${#TO_REMOVE[@]} -gt 0 ]; then
-    echo "Removing Flatpaks superseded by dnf: ${TO_REMOVE[*]}"
-    sudo flatpak uninstall -y "${TO_REMOVE[@]}"
-fi
-
 echo "GUI apps configured"
 {{- end }}

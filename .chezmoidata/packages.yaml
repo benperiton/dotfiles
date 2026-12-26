@@ -105,7 +105,7 @@ packages:
       # extensions; browsers lose native messaging and host file access. The
       # Sublime Flathub package (com.sublimetext.three) is also unmaintained,
       # stuck on ST3 3.2.2, so the dnf repo gives a current ST4 with real
-      # updates. Script 08 removes the matching Flatpaks.
+      # updates.
       - code
       - openssl3-libs # VS Code checks extension signatures with it; not OpenSSL 4
       - sublime-text

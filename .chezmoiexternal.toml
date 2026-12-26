@@ -4,12 +4,6 @@
     exact = true
     refreshPeriod = "168h"
 
-[".local/share/fonts/JetBrainsMonoNerd"]
-    type = "archive"
-    url = "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip"
-    exact = true
-    refreshPeriod = "168h"
-
 # Aptos: Microsoft 365's default typeface since 2024 (replaced Calibri).
 # Official Microsoft Download Center zip - stable URL, full family
 # (Aptos / Display / Mono / Serif, all weights + italics). The other MS
