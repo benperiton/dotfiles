@@ -50,6 +50,7 @@ packages:
       # Quick look: Space in Thunar, or `preview FILE`, a script that needs gjs
       - sushi
       - gjs
+      - wtype # presses the paste key for paste-picture
       # Files: thumbnails, archives, network folders
       - Thunar
       - tumbler

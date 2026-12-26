@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# paste-picture: paste a copied picture into Claude Code on the devbox.
+#
+# A terminal can only paste text, but Claude turns the pasted path of a picture
+# into an attachment. So this sends the picture to the devbox and pastes the path
+# it has there into the focused terminal. Bound to Super+Shift+V.
+#
+# The path goes through the middle-click selection (Shift+Insert in Ghostty), so
+# the picture stays on the clipboard.
+set -uo pipefail
+
+box=${DEVBOX:-devbox}
+
+die() { notify-send -a paste-picture -u critical "Picture not pasted" "$1"; exit 1; }
+
+type=$(wl-paste --list-types 2>/dev/null | grep -m1 -xE 'image/(png|jpeg|webp|gif)') \
+  || die "There is no picture on the clipboard."
+name=$(date +%Y%m%d-%H%M%S).${type#image/}
+
+# Prints the full path. Pictures older than a week are cleared out on the way.
+# Handed to sh because the login shell there may be anything.
+remote="sh -c 'umask 077; d=\$HOME/.cache/pasted-pictures; mkdir -p \$d &&
+  cat > \$d/$name && find \$d -type f -mtime +7 -delete && echo \$d/$name'"
+path=$(wl-paste --type "$type" | ssh -o BatchMode=yes -o ConnectTimeout=5 "$box" "$remote" 2>&1) \
+  || die "Could not send it to $box: $path"
+path=${path##*$'\n'}
+[[ $path == /*"$name" ]] || die "Unexpected reply from $box: $path"
+
+printf %s "$path" | wl-copy --primary
+wtype -M shift -k Insert -m shift || die "Could not press the paste key."

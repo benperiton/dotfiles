@@ -26,6 +26,7 @@ CLAUDE.md
 .local/bin/winbox
 .local/bin/umbriel-screens
 .local/bin/preview
+.local/bin/paste-picture
 .local/bin/subl
 .local/share/applications
 .local/share/icons
