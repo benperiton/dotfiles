@@ -1,0 +1,27 @@
+#!/bin/bash
+# Adds "Preview" to Thunar's custom actions and leaves the rest of the file,
+# which Thunar edits itself, as it is.
+file=$(cat)
+[ -n "$file" ] || file=$(cat /etc/xdg/Thunar/uca.xml 2>/dev/null)
+[ -n "$file" ] || file=$'<?xml version="1.0" encoding="UTF-8"?>\n<actions>\n</actions>'
+if [[ $file != *'<unique-id>preview-1</unique-id>'* ]]; then
+    action='<action>
+	<icon>zoom-in</icon>
+	<name>Preview</name>
+	<submenu></submenu>
+	<unique-id>preview-1</unique-id>
+	<command>sushi %f</command>
+	<description>Quick look, like Space on a Mac</description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+	<audio-files/>
+	<image-files/>
+	<other-files/>
+	<text-files/>
+	<video-files/>
+</action>
+'
+    file=${file/'</actions>'/"$action</actions>"}
+fi
+printf '%s\n' "$file"

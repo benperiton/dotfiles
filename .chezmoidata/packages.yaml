@@ -47,6 +47,10 @@ packages:
       - greetd
       - noctalia-greeter # login screen, from Terra
       - imv # opens pictures, see mimeapps.list
+      # Quick look: Space in Thunar, or `sushi FILE`. gjs runs that command, but
+      # sushi does not pull it in.
+      - sushi
+      - gjs
       - tuned-ppd # power profiles for the bar
       # The Secret Service: where apps keep passwords. Fedora 45 replaced
       # gnome-keyring with it. Script 09 enables it.
