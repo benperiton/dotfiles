@@ -8,4 +8,4 @@ Terminal=false
 Type=Application
 NoDisplay=true
 X-GNOME-UsesNotifications=true
-NotShowIn=KDE;GNOME;Umbriel;
+NotShowIn=KDE;GNOME;Umbriel;umbriel;
