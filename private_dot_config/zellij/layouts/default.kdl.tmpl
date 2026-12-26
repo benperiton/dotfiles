@@ -10,6 +10,12 @@
                 color_blue "#448488"
                 color_red "#cc241d"
                 color_pink "#b16286"
+{{- if .gap_above }}
+                // A blank row, to keep the bar off whatever is above it
+                border_enabled "true"
+                border_char " "
+                border_position "top"
+{{- end }}
                 format_left "#[bg=$yellow,fg=$bg,bold]  {session} {mode}#[bg=$strip] {tabs}"
                 format_center ""
                 format_right "{command_who}"
@@ -43,11 +49,11 @@ layout {
 {{- if eq .machine_type "headless" }}
 {{- /* Dark red all along, so it stands out when nested. The second row is
        blank, to keep the bar off the prompt. */}}
-{{- template "bar" (dict "home" $home "user" $beige "machine" (print $red ",bold") "rows" 2 "strip" "#5c1410" "dim" "#c8b8a8") }}
+{{- template "bar" (dict "home" $home "user" $beige "machine" (print $red ",bold") "rows" 2 "gap_above" false "strip" "#5c1410" "dim" "#c8b8a8") }}
         children
 {{- else }}
         children
-{{- template "bar" (dict "home" $home "user" $red "machine" $beige "rows" 1 "strip" "#080808" "dim" "#8a8a8a") }}
+{{- template "bar" (dict "home" $home "user" $red "machine" $beige "rows" 2 "gap_above" true "strip" "#080808" "dim" "#8a8a8a") }}
 {{- end }}
     }
 }
