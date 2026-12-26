@@ -1,11 +1,15 @@
 #!/bin/bash
 set -euo pipefail
+{{- if ne .machine_type "laptop" }}
 
-# Skip if no wireless interface is available
+# Skip if no wireless interface is available. Laptops never skip: on a fresh
+# minimal install, script 01 has only just installed Wi-Fi support, so no
+# interface shows until a reboot, and run_once would not try again.
 if ! nmcli device status | grep -q wifi; then
     echo "No wifi interface found, skipping"
     exit 0
 fi
+{{- end }}
 
 WIFI_SSID={{ onepasswordRead (printf "op://%s/dotfiles-wifi/SSID" .df_vault) | quote }}
 WIFI_PASSWORD={{ onepasswordRead (printf "op://%s/dotfiles-wifi/Passkey" .df_vault) | quote }}
