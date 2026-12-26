@@ -1,26 +1,31 @@
 {{- define "bar" }}
         pane size=1 borderless=true {
             plugin location="file:~/.config/zellij/plugins/zjstatus.wasm" {
-                color_bg "#282828"
-                color_fg "#ebdbb2"
-                color_dim "#a89984"
+                // Laid out and coloured as the tmux bar was
+                color_bg "#080808"
+                color_fg "#e4e4e4"
+                color_dim "#8a8a8a"
                 color_yellow "#d79921"
-                color_blue "#458588"
+                color_blue "#448488"
                 color_red "#cc241d"
                 color_pink "#b16286"
-                format_left "#[bg={{ .colour }},bold] {{ .host }} #[bg=$bg,fg=$dim] {session} {mode}"
+                format_left "#[bg=$yellow,fg=$bg,bold]  {session} {mode}#[bg=$bg] {tabs}"
                 format_center ""
-                format_right "{tabs}"
+                format_right "{command_who}"
                 format_space "#[bg=$bg]"
                 format_hide_on_overlength "true"
                 format_precedence "lrc"
-                mode_normal ""
+                command_who_command "{{ .home }}/.local/bin/zellij-bar-who {{ .user }} {{ .machine }}"
+                command_who_format "{stdout}"
+                command_who_rendermode "dynamic"
+                command_who_interval "5"
+                mode_normal "#[bg=$pink,fg=$bg] IDLE "
                 mode_locked "#[bg=$red,fg=$fg,bold] LOCKED F12 "
-                mode_tmux "#[bg=$pink,fg=$bg,bold] PREFIX "
-                mode_scroll "#[bg=$yellow,fg=$bg,bold] SCROLL "
-                mode_search "#[bg=$yellow,fg=$bg,bold] SEARCH "
-                mode_enter_search "#[bg=$yellow,fg=$bg,bold] SEARCH "
-                mode_rename_tab "#[bg=$yellow,fg=$bg,bold] RENAME "
+                mode_tmux "#[bg=$pink,fg=$fg,bold] PRFX "
+                mode_scroll "#[bg=$pink,fg=$fg,bold] COPY "
+                mode_search "#[bg=$pink,fg=$fg,bold] SEARCH "
+                mode_enter_search "#[bg=$pink,fg=$fg,bold] SEARCH "
+                mode_rename_tab "#[bg=$pink,fg=$fg,bold] RENAME "
                 tab_normal "#[bg=$bg,fg=$dim] {index} {name} "
                 tab_active "#[bg=$blue,fg=$bg,bold] {index} {name} {sync_indicator}{fullscreen_indicator}"
                 tab_sync_indicator "SYNC "
@@ -28,15 +33,17 @@
             }
         }
 {{- end }}
-{{- $host := .chezmoi.hostname | upper -}}
+{{- $red := "bg=#cc241d,fg=#e4e4e4" }}
+{{- $beige := "bg=#a89984,fg=#080808,bold" }}
+{{- $home := .chezmoi.homeDir -}}
 layout {
     default_tab_template {
 {{- if eq .machine_type "headless" }}
-{{- template "bar" (dict "host" $host "colour" "$red,fg=$fg") }}
+{{- template "bar" (dict "home" $home "user" $beige "machine" (print $red ",bold")) }}
         children
 {{- else }}
         children
-{{- template "bar" (dict "host" $host "colour" "$yellow,fg=$bg") }}
+{{- template "bar" (dict "home" $home "user" $red "machine" $beige) }}
 {{- end }}
     }
 }

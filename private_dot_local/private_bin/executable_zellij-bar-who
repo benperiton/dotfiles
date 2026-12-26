@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Prints the user and machine blocks for the Zellij bar. They follow the
+# focused pane: root under sudo or su, the remote end under ssh or mosh.
+# Run every few seconds by zjstatus, whose parent process is the Zellij server.
+# Usage: zellij-bar-who <user style> <machine style>
+user=$USER host=${HOSTNAME%%.*}
+
+pane=$(zellij action list-clients 2>/dev/null | awk 'NR == 2 { sub("terminal_", "", $2); print $2 }')
+if [[ $pane =~ ^[0-9]+$ ]]; then
+    # The pane's shell is the server's child that was given this pane number
+    for pid in $(pgrep -P "$PPID"); do
+        if grep -qzx "ZELLIJ_PANE_ID=$pane" "/proc/$pid/environ" 2>/dev/null; then
+            foreground=$(ps -o tpgid= -p "$pid" | tr -d ' ')
+            break
+        fi
+    done
+fi
+if [[ -n ${foreground:-} ]] && read -r owner name < <(ps -o user:32=,comm= -p "$foreground"); then
+    user=$owner
+    mapfile -d '' -t args < "/proc/$foreground/cmdline"
+    case $name in
+    ssh)
+        while read -r key value; do
+            case $key in user) user=$value ;; host) host=${value%%.*} ;; esac
+        done < <(ssh -G "${args[@]:1}" 2>/dev/null)
+        ;;
+    mosh-client)
+        # Its first argument lists what mosh was given: "-# [options] host |"
+        for word in ${args[1]#-#}; do
+            [[ $word == -* ]] && continue
+            [[ $word == *@* ]] && user=${word%%@*}
+            host=${word#*@}
+            host=${host%%.*}
+            break
+        done
+        ;;
+    esac
+fi
+[[ $user == root ]] && user="root!"
+printf '#[%s] \uf415 %s #[%s] \uea74 %s ' "$1" "$user" "$2" "$host"
