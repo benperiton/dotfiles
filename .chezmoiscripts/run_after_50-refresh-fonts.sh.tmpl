@@ -1,3 +1,4 @@
+{{ if ne .machine_type "headless" -}}
 #!/bin/bash
 set -euo pipefail
 
@@ -5,3 +6,4 @@ set -euo pipefail
 # is a near no-op on every apply when no fonts were added or removed.
 fc-cache
 echo "Font cache refreshed"
+{{ end -}}

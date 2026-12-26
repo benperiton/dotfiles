@@ -39,7 +39,7 @@ Templates and scripts read `.machine_type` / `.machine_role` / `.df_vault` to de
 to install and render. Run `chezmoi data` to see current values. To understand any
 template or script, check which of these it branches on. Notable effects:
 
-- `headless` skips GUI config (sway/waybar/gammastep) and GUI packages
+- `headless` skips everything graphical: config, packages, fonts, wallpapers and launchers
 - `work` swaps Chrome→Edge, swaps git/ssh identity vault, restricts firewall differently,
   and **freezes** wallpaper/lock/login images after first apply (see next section)
 

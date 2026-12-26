@@ -1,3 +1,4 @@
+{{ if ne .machine_type "headless" -}}
 #!/bin/bash
 set -euo pipefail
 
@@ -90,3 +91,4 @@ fi
 ) || echo "WARNING: symbol fonts failed, skipping" >&2
 
 echo "Microsoft fonts staged in ${dest} (cache rebuilt by run_after_50-refresh-fonts.sh)"
+{{ end -}}
