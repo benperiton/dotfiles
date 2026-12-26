@@ -75,6 +75,13 @@ function __prompt_git
     printf '%s\n' $colour black $text
 end
 
+# A blank line separates the prompt from a command's output, so a new terminal
+# or a cleared screen does not need one.
+function __prompt_spacing --on-event fish_preexec
+    set -g __prompt_blank_line 1
+    string match -qr '^\s*(clear|reset)\s*$' -- $argv[1]; and set -e __prompt_blank_line
+end
+
 function fish_prompt
     set -l last $status
     set -l took $CMD_DURATION
@@ -144,7 +151,7 @@ function fish_prompt
     set -l dots
     test $gap -gt 0; and set dots (string repeat -n $gap ·)
 
-    echo
+    set -q __prompt_blank_line; and echo
     echo -s $l (set_color 444444) $dots (set_color normal) $r
     echo -ns $arrow "❯ " (set_color normal)
 end
