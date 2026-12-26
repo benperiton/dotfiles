@@ -100,6 +100,7 @@ packages:
       # stuck on ST3 3.2.2, so the dnf repo gives a current ST4 with real
       # updates. Script 08 removes the matching Flatpaks.
       - code
+      - openssl3-libs # VS Code checks extension signatures with it; not OpenSSL 4
       - sublime-text
       - firefox
       - 1password # the app; bootstrap.sh adds its repo

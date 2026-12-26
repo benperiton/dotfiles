@@ -65,4 +65,9 @@ if ! systemctl is-enabled --quiet greetd; then
     echo "Switching the login screen to Noctalia from the next boot"
     sudo systemctl enable greetd
 fi
+
+# A minimal Fedora boots to a text console
+if [ "$(systemctl get-default)" != graphical.target ]; then
+    sudo systemctl set-default graphical.target
+fi
 {{- end }}
