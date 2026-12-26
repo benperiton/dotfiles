@@ -77,7 +77,7 @@ workspaces = "global"
 [output.HDMI-A-2]
 workspaces = "global"
 
-# Always present, so the bar shows all ten and window rules can use them.
+# Always present, so the bar shows all ten.
 [[workspace]]
 name = "1"
 [[workspace]]
@@ -105,8 +105,8 @@ name = "10"
 # commands a script with a clear name.
 [keybinds]
 # Apps and session
-"Mod+Return" = { action = "spawn open-terminal", repeat = false }
-"Mod+Shift+Return" = { action = "spawn open-terminal zellij", repeat = false }
+"Mod+Return" = { action = "spawn open-terminal zellij", repeat = false }
+"Mod+Shift+Return" = { action = "spawn open-terminal", repeat = false }
 "Mod+Period" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Shift+V" = { action = "spawn paste-picture", repeat = false } # a copied picture, into Claude on the devbox
@@ -201,14 +201,7 @@ name = "10"
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 # --------------------------------------------------------------- Window rules
-[[window_rule]]
-match.app_id = "^(org[.]mozilla[.])?firefox$"
-default_workspace = "1"
-
-[[window_rule]]
-match.app_id = "^sublime_text$"
-default_workspace = "2"
-
+# To open an app on a fixed workspace: match.app_id, then default_workspace = "1".
 [[window_rule]]
 match.app_id = "^dev[.]noctalia[.]Noctalia$"
 default_floating = true

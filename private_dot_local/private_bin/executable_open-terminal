@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# open-terminal [zellij]: a new Ghostty window, or the main Zellij session on
-# workspace 7. A script so that the shortcut help (Super+/), which shows the
-# command behind each shortcut, stays readable.
+# open-terminal [zellij]: a new Ghostty window, or the one with the main Zellij
+# session, wherever it is. A script so that the shortcut help (Super+/), which
+# shows the command behind each shortcut, stays readable.
 if [ "${1:-}" = zellij ]; then
-  umbriel msg workspace-switch 7 --create
-  # Started by Umbriel, not from here: a window opens on the workspace its launch
-  # came from, and this script's launch came from the one just left.
-  exec umbriel msg spawn ghostty -e zellij attach --create main
+  # Its own window class, so it can be found again
+  class=com.mitchellh.ghostty.zellij
+  id=$(umbriel windows --json | jq -r --arg c "$class" 'first(.[] | select(.app_id == $c) | .id) // empty')
+  [ -n "$id" ] && exec umbriel msg window-focus "$id"
+  exec ghostty --class="$class" -e zellij attach --create main
 fi
 # Uses the Ghostty that is already open, if there is one: quicker than another
 if busctl --user status com.mitchellh.ghostty >/dev/null 2>&1; then
