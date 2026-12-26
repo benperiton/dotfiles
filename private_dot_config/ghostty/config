@@ -17,8 +17,8 @@ window-decoration = none
 cursor-style = block
 cursor-style-blink = false
 right-click-action = paste
-# Selecting copies to the middle-click clipboard only, as in Alacritty.
-copy-on-select = true
+# Selecting copies, ready for Ctrl+V anywhere (and for middle-click).
+copy-on-select = clipboard
 confirm-close-surface = false
 
 # New line in Claude Code
