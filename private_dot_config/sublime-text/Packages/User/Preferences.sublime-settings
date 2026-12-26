@@ -5,10 +5,10 @@
 	"font_size": 12,
 	"ignored_packages":
 	[
-		"Vintage"
+		"Vintage",
 	],
 	"index_files": true,
 	// dnf manages updates for the native ST4 build, so silence the in-app
 	// "update available" nag (it only links to the download page anyway).
-	"update_check": false
+	"update_check": false,
 }

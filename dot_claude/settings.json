@@ -3,6 +3,11 @@
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDE_AFK_TIMEOUT_MS": "3600000"
   },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "includeCoAuthoredBy": false,
   "permissions": {
     "defaultMode": "acceptEdits"
@@ -20,9 +25,5 @@
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
   "gitAttribution": false,
-  "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
-  }
+  "inputNeededNotifEnabled": true
 }
