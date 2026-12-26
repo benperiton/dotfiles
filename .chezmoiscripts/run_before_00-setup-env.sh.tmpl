@@ -15,3 +15,11 @@ if [[ "$(getent passwd "$USER" | cut -d: -f7)" != */bash ]]; then
     echo "Changing login shell to bash"
     sudo chsh -s /usr/bin/bash "$USER"
 fi
+{{- if ne .machine_type "headless" }}
+
+# USB serial devices (ESP32 boards and the like) without sudo, from the next login.
+if ! id -nG "$USER" | grep -qw dialout; then
+    echo "Adding $USER to the dialout group"
+    sudo usermod -aG dialout "$USER"
+fi
+{{- end }}
