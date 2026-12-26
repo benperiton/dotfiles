@@ -10,7 +10,7 @@ if [[ $file != *'<unique-id>preview-1</unique-id>'* ]]; then
 	<name>Preview</name>
 	<submenu></submenu>
 	<unique-id>preview-1</unique-id>
-	<command>sushi %f</command>
+	<command>preview %f</command>
 	<description>Quick look, like Space on a Mac</description>
 	<range></range>
 	<patterns>*</patterns>
@@ -24,4 +24,6 @@ if [[ $file != *'<unique-id>preview-1</unique-id>'* ]]; then
 '
     file=${file/'</actions>'/"$action</actions>"}
 fi
+# Installed before `preview` existed
+file=${file/'<command>sushi %f</command>'/'<command>preview %f</command>'}
 printf '%s\n' "$file"

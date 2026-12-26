@@ -25,6 +25,7 @@ CLAUDE.md
 .local/bin/sway-cheatsheet
 .local/bin/winbox
 .local/bin/umbriel-screens
+.local/bin/preview
 .local/bin/subl
 .local/share/applications
 .local/share/icons

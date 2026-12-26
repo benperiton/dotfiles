@@ -222,7 +222,9 @@ match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
 
-# The Space preview in Thunar, and the `sushi` command: centred, at its own size
+# The Space preview in Thunar, and the `preview` command. Sushi alone never goes
+# past half the screen.
 [[window_rule]]
 match.app_id = "^org\\.gnome\\.NautilusPreviewer$"
 default_floating = true
+default_floating_size_px = { width = 1400, height = 900 }

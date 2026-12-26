@@ -47,8 +47,7 @@ packages:
       - greetd
       - noctalia-greeter # login screen, from Terra
       - imv # opens pictures, see mimeapps.list
-      # Quick look: Space in Thunar, or `sushi FILE`. gjs runs that command, but
-      # sushi does not pull it in.
+      # Quick look: Space in Thunar, or `preview FILE`, a script that needs gjs
       - sushi
       - gjs
       # Files: thumbnails, archives, network folders
