@@ -25,6 +25,9 @@ builtin = "Gruvbox"
 enable_builtin_templates = false
 enable_community_templates = false
 
+[plugins]
+enabled = ["ben/ips"]
+
 # Two bars, laid out as Waybar's were
 [bar]
 order = ["top", "bottom"]
@@ -45,7 +48,7 @@ thickness = 30
 widget_spacing = 16
 margin_ends = 0
 radius = 0
-start = ["network"]
+start = ["network", "ips"]
 center = []
 end = ["tray", "bluetooth", "battery", "battery-time", "power_profile"]
 
@@ -62,6 +65,11 @@ format = "{:%a %b %d  %H:%M}"
 [widget.network]
 vpn_status = "both"
 show_vpn_label = true
+
+# Internal / external IP address. Our own plugin, in
+# ~/.local/share/noctalia/plugins/ips. It asks ifconfig.me for the external one.
+[widget.ips]
+type = "ben/ips:ips"
 
 [widget.battery-time]
 type = "battery"

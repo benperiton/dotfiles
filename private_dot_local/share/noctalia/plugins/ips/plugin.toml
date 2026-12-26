@@ -1,0 +1,12 @@
+id           = "ben/ips"
+name         = "IP addresses"
+version      = "1.1.0"
+plugin_api   = 12
+author       = "ben"
+icon         = "world"
+description  = "Internal and external IP address on the bar."
+dependencies = ["curl", "iproute2", "NetworkManager"]
+
+[[widget]]
+id    = "ips"
+entry = "widget.luau"
