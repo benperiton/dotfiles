@@ -18,16 +18,40 @@ builtin = "Gruvbox"
 enable_builtin_templates = false
 enable_community_templates = false
 
+# Two bars, laid out as Waybar's were
 [bar]
-order = ["default"]
+order = ["top", "bottom"]
 
-[bar.default]
+[bar.top]
 position = "top"
+thickness = 30
 margin_ends = 0
 radius = 0
 start = ["workspaces"]
 center = ["clock"]
-end = ["tray", "network", "bluetooth", "volume", "brightness", "battery", "power_profile", "notifications", "session"]
+end = ["volume", "brightness", "notifications", "session"]
+
+[bar.bottom]
+position = "bottom"
+thickness = 30
+margin_ends = 0
+radius = 0
+start = ["network"]
+center = []
+end = ["tray", "bluetooth", "battery", "battery-time", "power_profile"]
+
+[widget.clock]
+format = "{:%a %b %d  %H:%M}"
+
+# Shows the VPN's name when one is up. Click it to connect or disconnect.
+[widget.network]
+vpn_status = "both"
+show_vpn_label = true
+
+[widget.battery-time]
+type = "battery"
+label_content = "time"
+show_glyph = false
 
 [wallpaper.default]
 path = "~/.local/share/wallpaper.jpg"
