@@ -103,9 +103,8 @@ name = "10"
 # This table replaces the built-in shortcuts, so anything not listed is off.
 [keybinds]
 # Apps and session
-# Asks the Ghostty already running in the background, which is much quicker
-# than starting another
-"Mod+Return" = { action = "spawn ghostty +new-window", repeat = false }
+# Uses the Ghostty that is already open, if there is one: quicker than another
+"Mod+Return" = { action = "spawn ghostty +new-window || ghostty", repeat = false }
 "Mod+Shift+Return" = { action = "spawn umbriel msg workspace-switch 7 --create; exec ghostty -e zellij attach --create main", repeat = false }
 "Mod+Period" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }

@@ -19,11 +19,6 @@ done
 if systemctl --user cat oo7-daemon.service &>/dev/null; then
     systemctl --user enable oo7-daemon.service
 fi
-
-# Keep Ghostty running in the background, so terminals open quickly.
-if systemctl --user cat app-com.mitchellh.ghostty.service &>/dev/null; then
-    systemctl --user enable app-com.mitchellh.ghostty.service
-fi
 {{- end }}
 
 echo "User services configured"
