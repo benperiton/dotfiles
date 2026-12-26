@@ -4,6 +4,10 @@ command = /usr/bin/fish
 # no-cursor: keep the block cursor set below.
 shell-integration-features = ssh-env,no-cursor
 
+# New windows start at home, not in the last window's folder.
+working-directory = home
+window-inherit-working-directory = false
+
 font-family = FiraCode Nerd Font Mono
 font-size = 12
 window-padding-x = 10

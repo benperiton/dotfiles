@@ -8,6 +8,9 @@ setup_wizard_enabled = false
 telemetry_enabled = false
 polkit_agent = true
 
+[shell.animation]
+speed = 3.0
+
 [theme]
 mode = "dark"
 source = "builtin"

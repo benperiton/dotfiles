@@ -49,4 +49,3 @@ alias vim nvim
 command -q mise; and mise activate fish | source
 command -q direnv; and direnv hook fish | source
 command -q zoxide; and zoxide init fish | source
-command -q jj; and COMPLETE=fish jj | source

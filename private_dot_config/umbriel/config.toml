@@ -44,6 +44,16 @@ active_unfocused_text = "#EBDBB2FF"
 background = "#3C3836FF"
 text = "#A89984FF"
 
+# A quick hint of movement (the default is 250)
+[animation]
+duration_ms = 70
+
+[animation.dialogs]
+duration_ms = 70
+
+[animation.dim_unfocused]
+duration_ms = 70
+
 # "dwindle" splits like Sway but cannot do tabs. "master" can, and Mod+T
 # switches the current workspace between the two.
 [layout]
@@ -93,7 +103,9 @@ name = "10"
 # This table replaces the built-in shortcuts, so anything not listed is off.
 [keybinds]
 # Apps and session
-"Mod+Return" = { action = "spawn ghostty", repeat = false }
+# Asks the Ghostty already running in the background, which is much quicker
+# than starting another
+"Mod+Return" = { action = "spawn ghostty +new-window", repeat = false }
 "Mod+Shift+Return" = { action = "spawn umbriel msg workspace-switch 7 --create; exec ghostty -e zellij attach --create main", repeat = false }
 "Mod+Period" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
