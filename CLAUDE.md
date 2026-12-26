@@ -63,16 +63,19 @@ and `Employee` vaults if the path is role-generic.
 **Script execution model** (`.chezmoiscripts/`, ordered by the `NN-` numeric prefix):
 - `run_before_*` / `run_after_*` — relative to applying the rest of the files
 - `run_once_*` — runs once ever; re-runs only if the rendered script content changes
-- `run_onchange_*` — re-runs whenever rendered content changes (e.g. package list edits
-  in `run_onchange_before_01-install-packages.sh.tmpl` trigger a reinstall pass)
+- `run_onchange_*` — re-runs whenever rendered content changes (e.g. edits to
+  `.chezmoidata/packages.yaml` re-run the install scripts)
 
 Provisioning is idempotent: scripts check `rpm -q` / `command -v` / `systemctl is-enabled`
 before acting. Internet-fetched optional tools (Claude Code, Devbox, jj) run in subshells
 and **warn-and-continue** on failure so a restricted network doesn't abort provisioning.
 
+**Package lists** (dnf and Flatpak) live in `.chezmoidata/packages.yaml`. Scripts 01 and
+08 loop over them; add or remove packages there, not in the scripts.
+
 **Browsers + VS Code are dnf, not Flatpak** — deliberate. Flatpak sandboxing breaks host
 integration (VS Code terminal/toolchains/Docker; browser native messaging). See the long
-comment in `run_onchange_before_01-install-packages.sh.tmpl`.
+comment in `.chezmoidata/packages.yaml`.
 
 **`.chezmoiexternal.toml`** manages fonts, zsh plugins, and the winbox binary as external
 downloads with a 168h `refreshPeriod`; force a refresh with `chezmoi apply --refresh-externals`.

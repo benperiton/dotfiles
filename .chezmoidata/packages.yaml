@@ -1,0 +1,108 @@
+# What gets installed, by machine. Scripts 01 (dnf) and 08 (flatpak) loop over
+# these lists; repositories and other installers are set up in the scripts.
+packages:
+  dnf:
+    # Every machine, including headless
+    base:
+      - zsh
+      - git
+      - tmux
+      - wireguard-tools
+      - mosh
+      - ripgrep
+      - bat
+      - btop
+      - lsd
+      - jq
+      - lazygit
+      - direnv
+      - prettyping
+      - neovim
+      - cabextract
+      - ImageMagick
+      - librsvg2-tools # rsvg-convert
+      - qrencode
+
+    # Every machine, from Docker's own repo
+    docker:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-buildx-plugin
+      - docker-compose-plugin
+
+    # Desktops and laptops
+    gui:
+      - sway
+      - alacritty
+      - NetworkManager
+      # NetworkManager is only the daemon; nm-applet is a separate package and is
+      # the sole GUI for joining a network here, since waybar has no network
+      # module. It needs no sway exec: the package ships
+      # /etc/xdg/autostart/nm-applet.desktop, which systemd's XDG autostart
+      # generator turns into app-nm\x2dapplet@autostart.service. Script 06
+      # provisions the home SSID from 1Password, so a rebuild gets online
+      # unattended at home; this is what covers every other network.
+      - network-manager-applet
+      - flatpak
+      - autorandr
+      - gammastep
+      - mako
+      - wlogout
+      - swappy
+      # Screenshots, clipboard and notifications, used by cc-shot
+      - grim
+      - slurp
+      - wl-clipboard
+      - libnotify
+      # blueman provides blueman-applet, started from the sway config's exec
+      # block; its tray icon is how devices get paired and connected on these
+      # machines. Not a weak dep of anything we install, and script 01 runs dnf
+      # with install_weak_deps=False, so it has to be listed explicitly or the
+      # sway exec silently points at a missing binary. (The AirPods-specific
+      # controller/codec setup lives in script 10.)
+      - blueman
+      - ffmpeg
+      - gstreamer1-plugins-bad-freeworld
+      - gstreamer1-plugins-ugly
+      - gstreamer1-plugins-bad-free # includes VA-API, once gstreamer1-vaapi
+      # poppler-utils provides pdftoppm, used by the pptx-editing skill's
+      # render.sh to turn rendered slide PDFs into per-slide PNGs for visual
+      # verification. (python-pptx is in its own venv; LibreOffice is a flatpak.)
+      - poppler-utils
+      # Browsers, VS Code and Sublime Text are dnf packages, NOT Flatpaks.
+      # Flatpak builds are sandboxed and break host integration. Editors lose the
+      # integrated terminal, host toolchains / Docker, language servers and many
+      # extensions; browsers lose native messaging and host file access. The
+      # Sublime Flathub package (com.sublimetext.three) is also unmaintained,
+      # stuck on ST3 3.2.2, so the dnf repo gives a current ST4 with real
+      # updates. Script 08 removes the matching Flatpaks.
+      - code
+      - sublime-text
+      - firefox
+
+    # Desktops and laptops, by role. Edge is Chromium-based, so it replaces
+    # Chrome on work machines.
+    gui_personal:
+      - google-chrome-stable
+    gui_work:
+      - microsoft-edge-stable
+
+  # Desktops and laptops only
+  flatpak:
+    common:
+      - org.gimp.GIMP
+      - org.inkscape.Inkscape
+      - org.libreoffice.LibreOffice
+      - org.filezillaproject.Filezilla
+      - com.usebruno.Bruno
+      - org.remmina.Remmina
+      - com.github.tchx84.Flatseal
+      - md.obsidian.Obsidian
+    personal:
+      - net.cozic.joplin_desktop
+      - io.github.martchus.syncthingtray
+      - org.prismlauncher.PrismLauncher
+      - org.signal.Signal
+    work:
+      - io.dbeaver.DBeaverCommunity

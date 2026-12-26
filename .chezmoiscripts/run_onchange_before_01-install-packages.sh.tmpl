@@ -1,84 +1,17 @@
 #!/bin/bash
 set -euo pipefail
 
-# Base packages for all machines (including headless)
-BASE_PACKAGES=(
-    zsh
-    git
-    tmux
-    wireguard-tools
-    mosh
-    ripgrep
-    bat
-    btop
-    lsd
-    tealdeer
-    lazygit
-    direnv
-    prettyping
-    neovim
-    cabextract
-    ImageMagick
-    rsvg-convert
-    qrencode
-)
-
+# The package lists live in .chezmoidata/packages.yaml.
+PACKAGES=(
+{{- range concat .packages.dnf.base .packages.dnf.docker }}
+    {{ . }}
+{{- end }}
 {{- if ne .machine_type "headless" }}
-# GUI packages (desktop/laptop only)
-GUI_PACKAGES=(
-    sway
-    alacritty
-    NetworkManager
-    # NetworkManager is only the daemon; nm-applet is a separate package and is
-    # the sole GUI for joining a network here, since waybar has no network
-    # module. It needs no sway exec: the package ships
-    # /etc/xdg/autostart/nm-applet.desktop, which systemd's XDG autostart
-    # generator turns into app-nm\x2dapplet@autostart.service. Script 06
-    # provisions the home SSID from 1Password, so a rebuild gets online
-    # unattended at home; this is what covers every other network.
-    network-manager-applet
-    flatpak
-    autorandr
-    gammastep
-    mako
-    wlogout
-    swappy
-    # blueman provides blueman-applet, started from the sway config's exec
-    # block; its tray icon is how devices get paired and connected on these
-    # machines. Not a weak dep of anything we install, and script 01 runs dnf
-    # with install_weak_deps=False, so it has to be listed explicitly or the
-    # sway exec silently points at a missing binary. (The AirPods-specific
-    # controller/codec setup lives in script 10.)
-    blueman
-    ffmpeg
-    gstreamer1-plugins-bad-freeworld
-    gstreamer1-plugins-ugly
-    gstreamer1-vaapi
-    # poppler-utils provides pdftoppm, used by the pptx-editing skill's render.sh
-    # to turn rendered slide PDFs into per-slide PNGs for visual verification.
-    # (python-pptx is in its own venv; LibreOffice is a flatpak in script 08.)
-    poppler-utils
-    # Browsers, VS Code and Sublime Text: installed via dnf (Microsoft / Google
-    # / Sublime HQ repos configured below), NOT as Flatpaks. Flatpak builds are
-    # sandboxed and break host integration. Editors (VS Code, Sublime) lose the
-    # integrated terminal, host toolchains / Docker, language servers and many
-    # extensions; browsers lose native messaging and host file access. The
-    # Sublime Flathub package (com.sublimetext.three) is also unmaintained, stuck
-    # on ST3 3.2.2, so the dnf repo gives a current ST4 with real dnf updates.
-    # firefox is role-agnostic (all GUI machines); google-chrome-stable is
-    # personal-only; microsoft-edge-stable is work-only (Chromium-based, so it
-    # replaces Chrome on work). The matching Flatpaks are removed in
-    # run_onchange_before_08-setup-gui-apps.sh.tmpl.
-    code
-    sublime-text
-    firefox
-{{- if eq .machine_role "personal" }}
-    google-chrome-stable
-{{- else if eq .machine_role "work" }}
-    microsoft-edge-stable
+{{-   range concat .packages.dnf.gui (index .packages.dnf (printf "gui_%s" .machine_role)) }}
+    {{ . }}
+{{-   end }}
 {{- end }}
 )
-{{- end }}
 
 {{- if ne .machine_type "headless" }}
 # RPM Fusion repos (needed for multimedia codecs)
@@ -134,33 +67,9 @@ if ! dnf repolist | grep -q 'dejan:lazygit'; then
     sudo dnf copr enable -y dejan/lazygit
 fi
 
-DOCKER_PACKAGES=(
-    docker-ce
-    docker-ce-cli
-    containerd.io
-    docker-buildx-plugin
-    docker-compose-plugin
-)
-
-# Role-specific packages
-{{- if eq .machine_role "personal" }}
-ROLE_PACKAGES=(
-    # Add personal-machine packages here
-)
-{{- else if eq .machine_role "work" }}
-ROLE_PACKAGES=(
-    # Add work-machine packages here
-)
-{{- end }}
-
-ALL_PACKAGES=("${BASE_PACKAGES[@]}" "${DOCKER_PACKAGES[@]}" "${ROLE_PACKAGES[@]}")
-{{- if ne .machine_type "headless" }}
-ALL_PACKAGES+=("${GUI_PACKAGES[@]}")
-{{- end }}
-
 # Install any that are missing
 MISSING=()
-for pkg in "${ALL_PACKAGES[@]}"; do
+for pkg in "${PACKAGES[@]}"; do
     if ! rpm -q "$pkg" &>/dev/null; then
         MISSING+=("$pkg")
     fi

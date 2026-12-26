@@ -10,40 +10,13 @@ if ! flatpak remotes | grep -q flathub; then
     sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 fi
 
-# NOTE: Web browsers (Firefox, Google Chrome, Microsoft Edge), VS Code and
-# Sublime Text are intentionally NOT Flatpaks here. They are installed via dnf
-# in run_onchange_before_01-install-packages.sh.tmpl (GUI_PACKAGES): firefox,
-# code (VS Code) and sublime-text on all GUI machines; google-chrome-stable on
-# personal machines only; microsoft-edge-stable on work machines only
-# (Chromium-based, so it replaces Chrome on work). Flatpak builds are sandboxed
-# and degrade host integration (editors: integrated terminal, host
-# toolchains/Docker, language servers, extensions; browsers: native messaging,
-# host file access). Any of these left over as Flatpaks is removed below.
-COMMON_FLATPAKS=(
-    org.gimp.GIMP
-    org.inkscape.Inkscape
-    org.libreoffice.LibreOffice
-    org.filezillaproject.Filezilla
-    com.usebruno.Bruno
-    org.remmina.Remmina
-    com.github.tchx84.Flatseal
-    md.obsidian.Obsidian
-)
-
-{{- if eq .machine_role "personal" }}
-ROLE_FLATPAKS=(
-    net.cozic.joplin_desktop
-    io.github.martchus.syncthingtray
-    org.prismlauncher.PrismLauncher
-    org.signal.Signal
-)
-{{- else if eq .machine_role "work" }}
-ROLE_FLATPAKS=(
-    io.dbeaver.DBeaverCommunity
-)
+# The app list lives in .chezmoidata/packages.yaml, which also explains why
+# browsers and editors are dnf packages rather than Flatpaks.
+FLATPAKS=(
+{{- range concat .packages.flatpak.common (index .packages.flatpak .machine_role) }}
+    {{ . }}
 {{- end }}
-
-FLATPAKS=( "${COMMON_FLATPAKS[@]}" "${ROLE_FLATPAKS[@]}" )
+)
 
 MISSING=()
 for app in "${FLATPAKS[@]}"; do

@@ -30,9 +30,6 @@ alias cat='bat --style=plain'
 alias grep='rg'
 alias ping='prettyping --nolegend'
 alias open='xdg-open'
-# tldr is optional and not provisioned; only alias `help` when it exists so the
-# zsh run-help builtin keeps working when it doesn't.
-command -v tldr &>/dev/null && alias help='tldr'
 
 # Development
 # lazygit is optional and not provisioned; guard so `lg` isn't a dead alias.
