@@ -63,7 +63,7 @@ and `Employee` vaults if the path is role-generic.
 **Script execution model** (`.chezmoiscripts/`, ordered by the `NN-` numeric prefix):
 - `run_before_*` / `run_after_*` — relative to applying the rest of the files
 - `run_once_*` — runs once ever; re-runs only if the rendered script content changes
-- `run_onchange_*` — re-runs whenever rendered content changes (e.g. edits to
+- `run_onchange_*`: re-runs whenever rendered content changes (e.g. edits to
   `.chezmoidata/packages.yaml` re-run the install scripts)
 
 Provisioning is idempotent: scripts check `rpm -q` / `command -v` / `systemctl is-enabled`
