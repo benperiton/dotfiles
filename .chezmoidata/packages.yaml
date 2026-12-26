@@ -23,7 +23,6 @@ packages:
       - lsd
       - jq
       - lazygit
-      - direnv
       - neovim
       - cabextract
       - ImageMagick
