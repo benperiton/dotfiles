@@ -43,3 +43,6 @@ palette = 12=#83a598
 palette = 13=#d3869b
 palette = 14=#8ec07c
 palette = 15=#ebdbb2
+
+# No moving bar along the top while Claude Code works
+progress-style = false

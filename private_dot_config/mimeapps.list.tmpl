@@ -1,5 +1,8 @@
 [Default Applications]
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+application/pdf=org.mozilla.firefox.desktop
+image/svg+xml=org.mozilla.firefox.desktop
+application/zip=xarchiver.desktop
 image/png=imv.desktop
 image/jpeg=imv.desktop
 image/gif=imv.desktop
@@ -17,3 +20,8 @@ x-scheme-handler/https=microsoft-edge.desktop
 x-scheme-handler/about=microsoft-edge.desktop
 x-scheme-handler/unknown=microsoft-edge.desktop
 {{- end }}
+
+# Firefox does not list these itself, so say it can open them
+[Added Associations]
+application/pdf=org.mozilla.firefox.desktop;
+image/svg+xml=org.mozilla.firefox.desktop;
