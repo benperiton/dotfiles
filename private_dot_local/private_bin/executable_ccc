@@ -61,13 +61,9 @@ ENV NPM_CONFIG_PREFIX=/usr/local/share/npm-global
 ENV PATH=/home/node/.local/bin:/usr/local/share/npm-global/bin:$PATH
 ENV SHELL=/bin/bash
 
-# Install mise
-RUN curl -fsSL https://mise.run | MISE_INSTALL_PATH=/usr/local/bin/mise sh
-
-# Install Claude Code via npm (native installer doesn't work in Docker)
+# Claude Code and mise, both from npm
 USER node
-RUN npm install -g @anthropic-ai/claude-code@latest
-
+RUN npm install -g @anthropic-ai/claude-code@latest @jdxcode/mise@latest
 
 USER root
 

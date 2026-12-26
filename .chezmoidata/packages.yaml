@@ -10,6 +10,9 @@ packages:
       - tmux # the devbox's sessions, and Claude Code's agent teams
       - zellij # from Terra
       - mise # from Terra
+      - claude-code # from Anthropic's repo
+      - codex # OpenAI's coding agent, from Terra
+      - jujutsu # jj, from Terra
       - gcc-c++
       - wireguard-tools
       - mosh

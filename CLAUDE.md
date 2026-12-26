@@ -67,8 +67,9 @@ and `Employee` vaults if the path is role-generic.
   `.chezmoidata/packages.yaml` re-run the install scripts)
 
 Provisioning is idempotent: scripts check `rpm -q` / `command -v` / `systemctl is-enabled`
-before acting. Internet-fetched optional tools (Claude Code, jj) run in subshells
-and **warn-and-continue** on failure so a restricted network doesn't abort provisioning.
+before acting. Nothing is installed by piping a download into a shell: use a dnf package
+(Fedora, the vendor's own repo, or Terra, whose `includepkgs` list in script 01 must name
+it), then Flatpak or mise.
 
 **Package lists** (dnf and Flatpak) live in `.chezmoidata/packages.yaml`. Scripts 01 and
 08 loop over them; add or remove packages there, not in the scripts.
