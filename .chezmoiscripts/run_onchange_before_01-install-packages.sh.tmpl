@@ -11,6 +11,11 @@ PACKAGES=(
     {{ . }}
 {{-   end }}
 {{- end }}
+{{- if eq .machine_type "laptop" }}
+{{-   range .packages.dnf.laptop }}
+    {{ . }}
+{{-   end }}
+{{- end }}
 )
 
 # Terra (Fyra Labs), for what Fedora does not package. includepkgs limits it to

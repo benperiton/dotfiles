@@ -61,6 +61,13 @@ packages:
       - gstreamer1-plugin-libav
       - pipewire-pulseaudio
       - wireplumber
+      - pipewire-alsa
+      - alsa-ucm
+      - gstreamer1-plugins-good
+      - mesa-vulkan-drivers
+      # Minimal installs have no emoji, and one patchy font for Chinese and Japanese
+      - default-fonts-core-emoji
+      - default-fonts-cjk-sans
       # What Noctalia's panels talk to. All of this came with Fedora's Sway edition,
       # so a minimal install would lack it.
       - NetworkManager-wifi
@@ -104,6 +111,15 @@ packages:
       - sublime-text
       - firefox
       - 1password # the app; bootstrap.sh adds its repo
+
+    # Laptops only: this one's hardware (Lenovo, Intel 8th generation). A minimal
+    # install has none of it, so it needs a cable or a phone's USB tethering until
+    # this has run.
+    laptop:
+      - iwlwifi-mvm-firmware # Wi-Fi
+      - iwlbluetooth-firmware
+      - microcode_ctl # processor updates
+      - intel-media-driver # plays video on the graphics chip
 
     # Desktops and laptops, by role. Edge is Chromium-based, so it replaces
     # Chrome on work machines.

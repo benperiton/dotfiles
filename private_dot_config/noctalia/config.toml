@@ -78,10 +78,12 @@ lock_before_suspend = true
 # Lock after 10 minutes, screens off after 15
 [idle.behavior.lock]
 enabled = true
+action = "lock"
 timeout = 600
 
 [idle.behavior.screen-off]
 enabled = true
+action = "screen_off"
 timeout = 900
 
 [location]
