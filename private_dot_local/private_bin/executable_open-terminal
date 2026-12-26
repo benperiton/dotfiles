@@ -7,6 +7,10 @@ if [ "${1:-}" = zellij ]; then
   class=com.mitchellh.ghostty.zellij
   id=$(umbriel windows --json | jq -r --arg c "$class" 'first(.[] | select(.app_id == $c) | .id) // empty')
   [ -n "$id" ] && exec umbriel msg window-focus "$id"
+  # Tabs come back after a reboot, but not their connections: drop the names dbc
+  # gave them, or a local shell would show the devbox's light
+  find ~/.cache/zellij -name session-layout.kdl -exec \
+    sed -i -E 's/^( *tab) name="(🟢|🔴) [^"]*"/\1/' {} + 2>/dev/null
   exec ghostty --class="$class" -e zellij attach --create main
 fi
 # Uses the Ghostty that is already open, if there is one: quicker than another
