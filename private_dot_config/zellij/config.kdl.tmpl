@@ -44,12 +44,18 @@ keybinds clear-defaults=true {
         bind "-" { NewPane "Down"; SwitchToMode "Normal"; }
         bind "_" { NewPane "Right"; SwitchToMode "Normal"; }
         bind "c" { NewTab; SwitchToMode "Normal"; }
-        bind "x" { CloseFocus; SwitchToMode "Normal"; }
+        bind "x" { SwitchToMode "Pane"; }
         bind "+" { ToggleFocusFullscreen; SwitchToMode "Normal"; }
         bind "d" { Detach; }
         bind "s" { ToggleActiveSyncTab; SwitchToMode "Normal"; }
         bind "," { SwitchToMode "RenameTab"; TabNameInput 0; }
         bind "Enter" { SwitchToMode "Scroll"; }
+    }
+    // Only used to confirm closing a pane, which closes the tab if it is the last
+    // one there. The bar asks; see mode_pane in the layout.
+    pane {
+        bind "y" { CloseFocus; SwitchToMode "Normal"; }
+        bind "n" "q" "Esc" "Enter" "Ctrl c" { SwitchToMode "Normal"; }
     }
     scroll {
         bind "Esc" "q" { ScrollToBottom; SwitchToMode "Normal"; }
