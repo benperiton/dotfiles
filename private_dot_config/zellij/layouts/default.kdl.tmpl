@@ -1,0 +1,42 @@
+{{- define "bar" }}
+        pane size=1 borderless=true {
+            plugin location="file:~/.config/zellij/plugins/zjstatus.wasm" {
+                color_bg "#282828"
+                color_fg "#ebdbb2"
+                color_dim "#a89984"
+                color_yellow "#d79921"
+                color_blue "#458588"
+                color_red "#cc241d"
+                color_pink "#b16286"
+                format_left "#[bg={{ .colour }},bold] {{ .host }} #[bg=$bg,fg=$dim] {session} {mode}"
+                format_center ""
+                format_right "{tabs}"
+                format_space "#[bg=$bg]"
+                format_hide_on_overlength "true"
+                format_precedence "lrc"
+                mode_normal ""
+                mode_locked "#[bg=$red,fg=$fg,bold] LOCKED F12 "
+                mode_tmux "#[bg=$pink,fg=$bg,bold] PREFIX "
+                mode_scroll "#[bg=$yellow,fg=$bg,bold] SCROLL "
+                mode_search "#[bg=$yellow,fg=$bg,bold] SEARCH "
+                mode_enter_search "#[bg=$yellow,fg=$bg,bold] SEARCH "
+                mode_rename_tab "#[bg=$yellow,fg=$bg,bold] RENAME "
+                tab_normal "#[bg=$bg,fg=$dim] {index} {name} "
+                tab_active "#[bg=$blue,fg=$bg,bold] {index} {name} {sync_indicator}{fullscreen_indicator}"
+                tab_sync_indicator "SYNC "
+                tab_fullscreen_indicator "Z "
+            }
+        }
+{{- end }}
+{{- $host := .chezmoi.hostname | upper -}}
+layout {
+    default_tab_template {
+{{- if eq .machine_type "headless" }}
+{{- template "bar" (dict "host" $host "colour" "$red,fg=$fg") }}
+        children
+{{- else }}
+        children
+{{- template "bar" (dict "host" $host "colour" "$yellow,fg=$bg") }}
+{{- end }}
+    }
+}

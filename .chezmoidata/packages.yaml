@@ -9,6 +9,7 @@ packages:
       - zoxide
       - git
       - tmux
+      - zellij # from Terra
       - wireguard-tools
       - mosh
       - ripgrep

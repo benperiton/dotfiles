@@ -64,3 +64,11 @@
     type = "git-repo"
     url = "https://github.com/romkatv/powerlevel10k.git"
     refreshPeriod = "168h"
+
+# Zellij's status bar plugin; no package exists. Zellij itself comes from Terra.
+# To upgrade, change the URL and sha256 together.
+[".config/zellij/plugins/zjstatus.wasm"]
+    type = "file"
+    url = "https://github.com/dj95/zjstatus/releases/download/v0.25.0/zjstatus.wasm"
+    [".config/zellij/plugins/zjstatus.wasm".checksum]
+        sha256 = "282ceab219e56e1908c9fac33907241fe6c3e1ef7d85faab3e5f438cef87b8fe"

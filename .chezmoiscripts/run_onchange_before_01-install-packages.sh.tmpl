@@ -13,6 +13,19 @@ PACKAGES=(
 {{- end }}
 )
 
+# Terra (Fyra Labs), for what Fedora does not package. includepkgs limits it to
+# the names listed, so it can never replace a Fedora package. Always rewritten,
+# so that additions to the list reach machines that already have the repo.
+sudo tee /etc/yum.repos.d/terra.repo > /dev/null <<'EOF'
+[terra]
+name=Terra $releasever
+baseurl=https://repos.fyralabs.com/terra$releasever
+enabled=1
+gpgcheck=1
+gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
+includepkgs=umbriel,xdg-desktop-portal-umbriel,ghostty,ghostty-terminfo,ghostty-shell-integration,zellij
+EOF
+
 {{- if ne .machine_type "headless" }}
 # RPM Fusion repos (needed for multimedia codecs)
 if ! dnf repolist | grep -q rpmfusion-free; then
@@ -25,19 +38,6 @@ fi
 if rpm -q ffmpeg-free &>/dev/null; then
     sudo dnf swap ffmpeg-free ffmpeg --allowerasing -y
 fi
-
-# Terra (Fyra Labs), for what Fedora does not package. includepkgs limits it to
-# the names listed, so it can never replace a Fedora package. Always rewritten,
-# so that additions to the list reach machines that already have the repo.
-sudo tee /etc/yum.repos.d/terra.repo > /dev/null <<'EOF'
-[terra]
-name=Terra $releasever
-baseurl=https://repos.fyralabs.com/terra$releasever
-enabled=1
-gpgcheck=1
-gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc
-includepkgs=umbriel,xdg-desktop-portal-umbriel,ghostty,ghostty-terminfo,ghostty-shell-integration
-EOF
 
 # VS Code repo
 if ! dnf repolist | grep -q code; then

@@ -1,0 +1,95 @@
+// Defaults are cleared on purpose: they claim Ctrl+p/t/n/h/s/o/q, which the
+// shell, Neovim and Claude Code need. Ctrl+b is the only prefix.
+keybinds clear-defaults=true {
+    normal {
+        bind "Ctrl b" { SwitchToMode "Tmux"; }
+        bind "F1" { GoToTab 1; }
+        bind "F2" { GoToTab 2; }
+        bind "F3" { GoToTab 3; }
+        bind "F4" { GoToTab 4; }
+        bind "F5" { GoToTab 5; }
+        bind "F6" { GoToTab 6; }
+        bind "F7" { GoToTab 7; }
+        bind "F8" { GoToTab 8; }
+        bind "F9" { ToggleTab; }
+        bind "F10" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            }
+        }
+{{- if ne .machine_type "headless" }}
+        // Lock this Zellij so every key reaches a nested one. Mosh drops the
+        // escape sequence Zellij uses to detect nesting, so this is manual.
+        bind "F12" { SwitchToMode "Locked"; }
+{{- end }}
+    }
+{{- if ne .machine_type "headless" }}
+    locked {
+        bind "F12" { SwitchToMode "Normal"; }
+    }
+{{- end }}
+    tmux {
+        bind "Ctrl b" { Write 2; SwitchToMode "Normal"; }
+        bind "Esc" { SwitchToMode "Normal"; }
+        bind "h" { MoveFocus "Left"; SwitchToMode "Normal"; }
+        bind "j" { MoveFocus "Down"; SwitchToMode "Normal"; }
+        bind "k" { MoveFocus "Up"; SwitchToMode "Normal"; }
+        bind "l" { MoveFocus "Right"; SwitchToMode "Normal"; }
+        // Resizing stays in prefix mode so it can be repeated; Esc leaves.
+        bind "H" { Resize "Increase Left"; }
+        bind "J" { Resize "Increase Down"; }
+        bind "K" { Resize "Increase Up"; }
+        bind "L" { Resize "Increase Right"; }
+        bind "-" { NewPane "Down"; SwitchToMode "Normal"; }
+        bind "_" { NewPane "Right"; SwitchToMode "Normal"; }
+        bind "c" { NewTab; SwitchToMode "Normal"; }
+        bind "x" { CloseFocus; SwitchToMode "Normal"; }
+        bind "+" { ToggleFocusFullscreen; SwitchToMode "Normal"; }
+        bind "d" { Detach; }
+        bind "s" { ToggleActiveSyncTab; SwitchToMode "Normal"; }
+        bind "," { SwitchToMode "RenameTab"; TabNameInput 0; }
+        bind "Enter" { SwitchToMode "Scroll"; }
+    }
+    scroll {
+        bind "Esc" "q" { ScrollToBottom; SwitchToMode "Normal"; }
+        bind "j" "Down" { ScrollDown; }
+        bind "k" "Up" { ScrollUp; }
+        bind "Ctrl d" { HalfPageScrollDown; }
+        bind "Ctrl u" { HalfPageScrollUp; }
+        bind "PageDown" { PageScrollDown; }
+        bind "PageUp" { PageScrollUp; }
+        bind "/" { SwitchToMode "EnterSearch"; SearchInput 0; }
+        bind "e" { EditScrollback; SwitchToMode "Normal"; }
+    }
+    entersearch {
+        bind "Esc" { SwitchToMode "Scroll"; }
+        bind "Enter" { SwitchToMode "Search"; }
+    }
+    search {
+        bind "Esc" "q" { ScrollToBottom; SwitchToMode "Normal"; }
+        bind "n" { Search "down"; }
+        bind "N" { Search "up"; }
+        bind "j" "Down" { ScrollDown; }
+        bind "k" "Up" { ScrollUp; }
+    }
+    renametab {
+        bind "Enter" { SwitchToMode "Normal"; }
+        bind "Esc" { UndoRenameTab; SwitchToMode "Normal"; }
+    }
+}
+
+theme "gruvbox-dark"
+default_layout "default"
+default_shell "fish"
+pane_frames false // zjstatus requires this
+mouse_mode true
+scroll_buffer_size 10000
+session_serialization true
+on_force_close "detach"
+// No prompt when a session runs inside another: F12 decides who gets the keys.
+// Zellij can only detect nesting over ssh, not mosh, so this keeps both the same.
+nested_session_handling "never"
+show_startup_tips false
+show_release_notes false
+show_setup_screen false
