@@ -184,7 +184,8 @@ watch_connection() {
 restore_tab() {
   kill "$WATCHER" 2>/dev/null || true
   wait "$WATCHER" 2>/dev/null || true
-  if [[ "$TAB_NAME" =~ ^Tab\ #[0-9]+$ ]]; then
+  # A light in the old name was saved by Zellij and came back after a reboot
+  if [[ "$TAB_NAME" =~ ^Tab\ #[0-9]+$ || "$TAB_NAME" == "$UP "* || "$TAB_NAME" == "$DOWN "* ]]; then
     zellij action undo-rename-tab --tab-id "$TAB_ID" >/dev/null 2>&1 || true
   else
     zellij action rename-tab --tab-id "$TAB_ID" "$TAB_NAME" >/dev/null 2>&1 || true
