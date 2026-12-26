@@ -27,21 +27,28 @@
 # install everything listed in installed_packages
 # (private_dot_config/sublime-text/Packages/User/Package Control.sublime-settings).
 # Gated off on headless via .chezmoiignore (.config/sublime-text).
+# It updates itself, so it is only downloaded when missing; otherwise chezmoi
+# would keep offering to put this older copy back.
+{{- if not (stat (joinPath .chezmoi.homeDir ".config/sublime-text/Installed Packages/Package Control.sublime-package")) }}
 [".config/sublime-text/Installed Packages/Package Control.sublime-package"]
     type = "file"
     url = "https://packagecontrol.io/Package%20Control.sublime-package"
     refreshPeriod = "168h"
+{{- end }}
 
+# WinBox updates itself too, so the same applies.
+{{- if not (stat (joinPath .chezmoi.homeDir ".local/bin/winbox")) }}
 [".local/bin/winbox"]
     type = "archive-file"
-    url = "https://download.mikrotik.com/routeros/winbox/4.0.1/WinBox_Linux.zip"
+    url = "https://download.mikrotik.com/routeros/winbox/4.5/WinBox_Linux.zip"
     path = "WinBox"
     executable = true
     refreshPeriod = "168h"
+{{- end }}
 
 [".local/share/icons/winbox.png"]
     type = "archive-file"
-    url = "https://download.mikrotik.com/routeros/winbox/4.0.1/WinBox_Linux.zip"
+    url = "https://download.mikrotik.com/routeros/winbox/4.5/WinBox_Linux.zip"
     path = "assets/img/winbox.png"
     refreshPeriod = "168h"
 
