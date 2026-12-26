@@ -28,7 +28,6 @@ alias mkdir='mkdir -p'
 alias top='btop'
 alias cat='bat --style=plain'
 alias grep='rg'
-alias ping='prettyping --nolegend'
 alias open='xdg-open'
 
 # Development

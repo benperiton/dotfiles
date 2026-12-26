@@ -16,7 +16,6 @@ packages:
       - jq
       - lazygit
       - direnv
-      - prettyping
       - neovim
       - cabextract
       - ImageMagick
@@ -45,7 +44,6 @@ packages:
       # unattended at home; this is what covers every other network.
       - network-manager-applet
       - flatpak
-      - autorandr
       - gammastep
       - mako
       - wlogout
