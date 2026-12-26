@@ -3,7 +3,7 @@
 # Reference: https://docs.noctalia.dev/umbriel/
 
 [general]
-autostart = ["noctalia"]
+autostart = ["noctalia", "umbriel-screens"]
 show_cheatsheet = false
 
 # With another screen attached, closing the lid turns the laptop panel off. On
@@ -67,11 +67,27 @@ workspaces = "global"
 [output.HDMI-A-2]
 workspaces = "global"
 
-# Always present, so the window rules below can send apps to them.
+# Always present, so the bar shows all ten and window rules can use them.
 [[workspace]]
 name = "1"
 [[workspace]]
 name = "2"
+[[workspace]]
+name = "3"
+[[workspace]]
+name = "4"
+[[workspace]]
+name = "5"
+[[workspace]]
+name = "6"
+[[workspace]]
+name = "7"
+[[workspace]]
+name = "8"
+[[workspace]]
+name = "9"
+[[workspace]]
+name = "10"
 
 # ------------------------------------------------------------------ Shortcuts
 # This table replaces the built-in shortcuts, so anything not listed is off.
