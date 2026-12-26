@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Desktop notification when Claude Code finishes or needs an answer, unless its
+# window is the one being looked at. Click it to go there. Run by the hooks in
+# ~/.claude/settings.json; Claude Code's own notifications are off, because they
+# come a minute later whether or not the reply has been read.
+[[ -n ${WAYLAND_DISPLAY:-} && ${CLAUDE_CODE_ENTRYPOINT:-cli} == cli ]] || exit 0
+input=$(cat)
+
+transcript=$(jq -r '.transcript_path // empty' <<<"$input")
+title=$(tail -n 2000 "$transcript" 2>/dev/null | grep -E '"type":"(ai|custom)-title"' | tail -n 1 |
+    jq -r '.customTitle // .aiTitle // empty')
+text=$(jq -r '.last_assistant_message // .message // "Finished"' <<<"$input" | tr -d '*`#' | tr '\n' ' ' | cut -c1-200)
+
+# Zellij and tmux put the session name before Claude's title, so match any part
+window=
+if [[ -n $title ]] && command -v umbriel >/dev/null; then
+    windows=$(umbriel windows --json 2>/dev/null)
+    looking=$(jq --arg t "$title" 'any(.[]; .focused and (.title | contains($t)))' <<<"$windows")
+    [[ $looking == true ]] && exit 0
+    window=$(jq -r --arg t "$title" 'first(.[] | select(.title | contains($t)) | .id) // empty' <<<"$windows")
+fi
+
+# In the background, so Claude does not wait for the click
+(
+    clicked=$(timeout 10m notify-send --app-name "Claude Code" --action default=Open \
+        -- "Claude Code${title:+ · $title}" "$text")
+    [[ $clicked == default && -n $window ]] && umbriel msg window-focus "$window"
+) >/dev/null 2>&1 </dev/null &

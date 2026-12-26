@@ -26,5 +26,31 @@
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
   "gitAttribution": false,
-  "inputNeededNotifEnabled": true
+  "inputNeededNotifEnabled": true,
+  "preferredNotifChannel": "notifications_disabled",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.local/bin/claude-notify\" ] || \"$HOME/.local/bin/claude-notify\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|elicitation_dialog|elicitation_url_dialog|agent_needs_input",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.local/bin/claude-notify\" ] || \"$HOME/.local/bin/claude-notify\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
 }
