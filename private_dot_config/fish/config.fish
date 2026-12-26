@@ -22,7 +22,6 @@ abbr -a gst git status
 abbr -a gp git push
 abbr -a gl git log --graph --abbrev-commit --pretty=oneline --decorate
 abbr -a lg lazygit
-abbr -a tb nc termbin.com 9999
 
 abbr -a .. cd ..
 abbr -a ... cd ../..

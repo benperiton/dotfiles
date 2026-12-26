@@ -16,6 +16,7 @@ packages:
       - gcc-c++
       - wireguard-tools
       - mosh
+      - bind-utils # dig: dbc uses it to tell whether it is at home
       - ripgrep
       - bat
       - btop
