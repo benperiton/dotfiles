@@ -8,6 +8,10 @@ local RETRY_MS = 10000
 local MAX_TRIES = 6
 local IDLE_MS = 3600000 -- update() does nothing unless a check is due
 
+-- The same as the rest of the bar, or yellow with a VPN up
+local NORMAL_COLOR = "on_surface"
+local VPN_COLOR = "#fabd2f"
+
 -- Line 1: internal address. The rest: the route and connections, to spot
 -- changes. Docker's bridges come and go without changing the connection.
 local LOCAL_CMD = [[
@@ -23,12 +27,16 @@ printf '%s\n%s\n%s\n' "$addr" "$route" "$active"
 local internal = nil
 local external = nil
 local signature = nil
+local onVpn = false
 local due = false
 local tries = 0
 local lookup = 0 -- number of the newest lookup, so late replies are dropped
 
 local function show()
   local inside = internal or "offline"
+  local color = onVpn and VPN_COLOR or NORMAL_COLOR
+  barWidget.setColor(color)
+  barWidget.setGlyphColor(color)
   barWidget.setText(inside .. " / " .. (external or "..."))
   barWidget.setTooltip({
     { "Internal IP", inside },
@@ -66,6 +74,8 @@ local function check()
       external = nil
       tries = 0
     end
+    onVpn = string.find(result.stdout, ":vpn:", 1, true) ~= nil
+      or string.find(result.stdout, ":wireguard:", 1, true) ~= nil
     internal = string.match(result.stdout, "^([%d%.]+)\n")
     show()
     if internal == nil then
