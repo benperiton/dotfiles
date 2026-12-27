@@ -82,6 +82,57 @@ path = "~/.local/share/wallpaper.jpg"
 [lockscreen]
 wallpaper = "~/.local/share/lockscreen.jpg"
 lock_before_suspend = true
+blur_intensity = 0.15 # the default, 0.5, hides the picture
+
+# A big clock and the date above the password box. Noctalia copies this section to
+# ~/.local/state/noctalia/settings.toml, and that copy wins. After editing it here,
+# delete [lockscreen_widgets] and everything under it there.
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = ["lockscreen-login-box@eDP-1", "clock", "date"]
+
+[lockscreen_widgets.widget.clock]
+type = "clock"
+output = "eDP-1"
+cx = 960.0
+cy = 300.0
+box_width = 700.0
+box_height = 220.0
+
+[lockscreen_widgets.widget.clock.settings]
+format = "{:%H:%M}"
+center_text = true
+color = "on_surface"
+background = false
+shadow = true
+
+[lockscreen_widgets.widget.date]
+type = "clock"
+output = "eDP-1"
+cx = 960.0
+cy = 440.0
+box_width = 700.0
+box_height = 56.0
+
+[lockscreen_widgets.widget.date.settings]
+format = "{:%A %-d %B}"
+center_text = true
+color = "on_surface"
+background = false
+shadow = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+type = "login_box"
+output = "eDP-1"
+cx = 960.0
+cy = 732.0
+box_width = 810.0
+box_height = 128.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+show_media = false
+show_weather = false
 
 # Lock after 10 minutes, screens off after 15
 [idle.behavior.lock]
