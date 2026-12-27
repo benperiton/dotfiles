@@ -37,6 +37,7 @@ CLAUDE.md
 {{- if or (eq .machine_type "headless") (eq .machine_role "work") }}
 # Only personal desktops and laptops run Syncthing
 Pictures
+Documents
 {{- end }}
 
 # Work laptop: deploy these defaults once, then never overwrite local changes.
