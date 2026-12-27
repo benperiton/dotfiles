@@ -1,3 +1,5 @@
 // These stay on this machine. Syncthing never syncs this file itself.
 (?i)/PKM
 /JoplinBackup
+// LibreOffice lock files. (?d) lets a folder deleted elsewhere go even if one is left in it.
+(?d).~lock.*#
