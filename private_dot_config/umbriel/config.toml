@@ -212,6 +212,11 @@ match.app_id = "^dev[.]noctalia[.]Umbriel(SharePicker|Shortcuts)$"
 default_floating = true
 default_floating_size_px = { width = 900, height = 640 }
 
+# No size here: it would apply to its small pop-ups too
+[[window_rule]]
+match.app_id = "^com[.]onepassword[.]OnePassword$"
+default_floating = true
+
 [[window_rule]]
 match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
