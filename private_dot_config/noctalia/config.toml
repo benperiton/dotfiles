@@ -26,7 +26,7 @@ enable_builtin_templates = false
 enable_community_templates = false
 
 [plugins]
-enabled = ["ben/ips"]
+enabled = ["ben/ips", "ben/scratchpad"]
 
 # Two bars
 [bar]
@@ -38,7 +38,7 @@ thickness = 30
 widget_spacing = 16
 margin_ends = 0
 radius = 0
-start = ["workspaces"]
+start = ["workspaces", "scratchpad"]
 center = ["clock"]
 end = ["volume", "brightness", "notifications", "session"]
 
@@ -57,6 +57,12 @@ end = ["tray", "bluetooth", "battery", "battery-time", "power_profile"]
 empty_color = "surface"
 active_pill_size = 1.0 # same width as the others
 max_label_chars = 2
+
+# Umbriel's scratchpad: yellow with a count while windows are in it. Click to show
+# or hide (Super+`), right-click to send a window there or back (Super+Shift+`).
+# Our own plugin, in ~/.local/share/noctalia/plugins/scratchpad.
+[widget.scratchpad]
+type = "ben/scratchpad:scratchpad"
 
 [widget.clock]
 format = "{:%a %b %d  %H:%M}"

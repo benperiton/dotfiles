@@ -1,0 +1,12 @@
+id           = "ben/scratchpad"
+name         = "Scratchpad"
+version      = "1.0.0"
+plugin_api   = 12
+author       = "ben"
+icon         = "stack-2"
+description  = "Shows when windows are in Umbriel's scratchpad."
+dependencies = ["umbriel"]
+
+[[widget]]
+id    = "scratchpad"
+entry = "widget.luau"
