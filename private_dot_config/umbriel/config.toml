@@ -77,7 +77,9 @@ workspaces = "global"
 [output.HDMI-A-2]
 workspaces = "global"
 
-# Always present, so the bar shows all ten.
+# Always present, so the bar shows all ten, in this order.
+[[workspace]]
+name = "0"
 [[workspace]]
 name = "1"
 [[workspace]]
@@ -96,8 +98,6 @@ name = "7"
 name = "8"
 [[workspace]]
 name = "9"
-[[workspace]]
-name = "10"
 
 # ------------------------------------------------------------------ Shortcuts
 # This table replaces the built-in shortcuts, so anything not listed is off.
@@ -146,7 +146,7 @@ name = "10"
 "Mod+7" = "workspace-switch 7 --create"
 "Mod+8" = "workspace-switch 8 --create"
 "Mod+9" = "workspace-switch 9 --create"
-"Mod+0" = "workspace-switch 10 --create"
+"Mod+0" = "workspace-switch 0 --create"
 "Mod+Shift+1" = "window-move-to-workspace-silent 1 --create"
 "Mod+Shift+2" = "window-move-to-workspace-silent 2 --create"
 "Mod+Shift+3" = "window-move-to-workspace-silent 3 --create"
@@ -156,7 +156,7 @@ name = "10"
 "Mod+Shift+7" = "window-move-to-workspace-silent 7 --create"
 "Mod+Shift+8" = "window-move-to-workspace-silent 8 --create"
 "Mod+Shift+9" = "window-move-to-workspace-silent 9 --create"
-"Mod+Shift+0" = "window-move-to-workspace-silent 10 --create"
+"Mod+Shift+0" = "window-move-to-workspace-silent 0 --create"
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
 
 # Layout
