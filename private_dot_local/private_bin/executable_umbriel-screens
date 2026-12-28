@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Workspaces 1-5 live on the laptop, 6-9 and 0 on an external screen while one is
+# Workspaces 0-5 live on the laptop, 6-9 on an external screen while one is
 # plugged in. Umbriel brings them back by itself when it is unplugged, but it
 # cannot say "any external screen" in its config, hence this. Started by Umbriel.
 set -u
@@ -11,7 +11,7 @@ umbriel subscribe outputs | while read -r _; do
     external=$(grep -v '^eDP-' <<<"$enabled" | head -n1)
     # Nothing to share out unless both the laptop's screen and another are on
     [[ -n $external && $enabled == *eDP-* ]] || continue
-    for n in 6 7 8 9 0; do
+    for n in 6 7 8 9; do
         umbriel msg workspace-move-to-output "$external" "$n"
     done
     umbriel msg workspace-switch 6
